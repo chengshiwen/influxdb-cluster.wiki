@@ -13,4 +13,8 @@
 
 ## Architecture
 
-![architecture](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)
+[[image/architecture.png]]
+
+Network Architecture:
+
+![architecture-network](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)

@@ -13,4 +13,8 @@
 
 ## 架构
 
-![architecture](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)
+[[image/architecture.png]]
+
+网络架构图：
+
+![architecture-network](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)
