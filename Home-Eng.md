@@ -17,4 +17,4 @@
 
 Network Architecture:
 
-![architecture-network](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)
+<p style="text-align: center"><img src="https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png" alt="network-architecture"></p>
