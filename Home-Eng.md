@@ -97,3 +97,8 @@ Run the `add-data` command once and only once for each data node you are joining
 influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
+
+## Community & Communication
+
+- Email: chengshiwen@apache.org
+- [GitHub Issues](https://github.com/chengshiwen/influxdb-cluster/issues)
