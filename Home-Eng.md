@@ -166,3 +166,4 @@ Meta node:
 
 - Email: chengshiwen@apache.org
 - [GitHub Issues](https://github.com/chengshiwen/influxdb-cluster/issues)
+- [DingTalk Group](https://page.dingtalk.com/wow/dingtalk/act/en-home): TBD (Chinese)

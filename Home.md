@@ -165,3 +165,4 @@ Meta 节点:
 
 - Email: chengshiwen@apache.org
 - [GitHub Issues](https://github.com/chengshiwen/influxdb-cluster/issues)
+- [钉钉群](https://www.dingtalk.com): 待定
