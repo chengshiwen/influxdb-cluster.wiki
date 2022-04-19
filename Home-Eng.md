@@ -98,6 +98,70 @@ influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
 
+## Configuration
+
+### Configure Cluster
+
+Please refer to
+
+- [Configure InfluxDB Enterprise clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
+- [Configure InfluxDB Enterprise data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
+- [Configure InfluxDB Enterprise meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
+
+> **Note**: The configuration of InfluxDB Cluster is almost the same as that of InfluxDB Enterprise,
+> The only difference is that InfluxDB Cluster uses `[coordinator]` setting, while InfluxDB Enterprise uses `[cluster]`.
+
+### Unsupported settings
+
+Compared with InfluxDB Enterprise, the following configuration settings are not currently supported, and will be gradually supported in the future.
+
+Data node:
+```
+gossip-frequency
+[meta]
+  meta-insecure-tls
+  meta-auth-enabled
+  meta-internal-shared-secret
+[coordinator]
+  dial-timeout
+  pool-max-idle-streams
+  pool-max-idle-time
+  allow-out-of-order-writes
+  shard-reader-timeout
+  https-enabled
+  https-certificate
+  https-private-key
+  https-insecure-tls
+[monitor]
+  remote-collect-interval
+[hinted-handoff]
+  retry-concurrency
+  retry-rate-limit
+  batch-size
+  max-writes-pending
+[anti-entropy]
+  enabled
+  check-interval
+  max-fetch
+  max-sync
+  auto-repair-missing
+```
+
+Meta node:
+
+```
+[meta]
+  auth-enabled
+  ldap-allowed
+  https-insecure-tls
+  data-insecure-tls
+  gossip-frequency
+  announcement-expiration
+  consensus-timeout
+  shared-secret
+  internal-shared-secret
+```
+
 ## Community & Communication
 
 - Email: chengshiwen@apache.org
