@@ -148,11 +148,13 @@ Ensure that your servers' hostnames and IP addresses are added to your networkâ€
 
 In `/etc/influxdb/influxdb-meta.conf`:
 
-* Uncomment `hostname` and set to the full hostname of the meta node (Setting `hostname` to an IP address also works well).
+* Uncomment `hostname` and set to the full hostname of the meta node.
 
 ```
 hostname="<influxdb-meta-0x>"
 ```
+
+> **Note**: Setting `hostname` to an IP address also works well.
 
 #### 3. Start the meta services
 
@@ -232,11 +234,13 @@ Ensure that your servers' hostnames and IP addresses are added to your networkâ€
 
 In `/etc/influxdb/influxdb.conf`:
 
-* Uncomment `hostname` and set to the full hostname of the data node (Setting `hostname` to an IP address also works well).
+* Uncomment `hostname` and set to the full hostname of the data node.
 
 ```
 hostname="<influxdb-data-0x>"
 ```
+
+> **Note**: Setting `hostname` to an IP address also works well.
 
 #### 3. Start the data service
 
