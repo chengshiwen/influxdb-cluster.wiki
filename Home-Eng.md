@@ -17,6 +17,7 @@
   - [Configuration](#configuration)
   - [Guides](#guides)
   - [Administration](#administration)
+  - [Related Projects](#related-projects)
   - [Community & Communication](#community--communication)
 
 ## Architecture
@@ -130,6 +131,8 @@ InfluxDB Cluster requires **at least three meta nodes** and **an odd number of m
 
 #### 1. Add appropriate DNS entries for each of your servers
 
+> **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
+
 Ensure that your servers' hostnames and IP addresses are added to your networkâ€™s DNS environment.
 
 > **Verification steps**:
@@ -145,7 +148,7 @@ Ensure that your servers' hostnames and IP addresses are added to your networkâ€
 
 In `/etc/influxdb/influxdb-meta.conf`:
 
-* Uncomment `hostname` and set to the full hostname of the meta node.
+* Uncomment `hostname` and set to the full hostname of the meta node (Setting `hostname` to an IP address also works well).
 
 ```
 hostname="<influxdb-meta-0x>"
@@ -213,6 +216,8 @@ InfluxDB Cluster requires **at least two data nodes** for high availability and 
 
 #### 1. Add appropriate DNS entries for each of your servers
 
+> **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
+
 Ensure that your servers' hostnames and IP addresses are added to your networkâ€™s DNS environment.
 
 > **Verification steps**:
@@ -227,7 +232,7 @@ Ensure that your servers' hostnames and IP addresses are added to your networkâ€
 
 In `/etc/influxdb/influxdb.conf`:
 
-* Uncomment `hostname` at the top of the file and set it to the full hostname of the data node.
+* Uncomment `hostname` and set to the full hostname of the data node (Setting `hostname` to an IP address also works well).
 
 ```
 hostname="<influxdb-data-0x>"
@@ -401,6 +406,19 @@ Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influx
 ### Rename hosts
 
 Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
+
+## Related Projects
+
+| Project                                                                         | Stars                                                                                 | Comments |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
+| [chengshiwen/influxdb-cluster](https://github.com/chengshiwen/influxdb-cluster) | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg) |          |
+| [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg)            |          |
+| [influxdata/influxdb-relay](https://github.com/influxdata/influxdb-relay)       | ![GitHub stars](https://img.shields.io/github/stars/influxdata/influxdb-relay.svg)    |          |
+| [shell909090/influx-proxy](https://github.com/shell909090/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/shell909090/influx-proxy.svg)     |          |
+| [chengshiwen/influx-proxy](https://github.com/chengshiwen/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influx-proxy.svg)     |          |
+| [spring-avengers/influx-proxy](https://github.com/spring-avengers/influx-proxy) | ![GitHub stars](https://img.shields.io/github/stars/spring-avengers/influx-proxy.svg) |          |
+| [derek0377/influxdb-cluster](https://github.com/derek0377/influxdb-cluster)     | ![GitHub stars](https://img.shields.io/github/stars/derek0377/influxdb-cluster.svg)   |          |
+| [jasonjoo2010/chronus](https://github.com/jasonjoo2010/chronus)                 | ![GitHub stars](https://img.shields.io/github/stars/jasonjoo2010/chronus.svg)         |          |
 
 ## Community & Communication
 
