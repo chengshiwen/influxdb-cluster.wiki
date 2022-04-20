@@ -10,9 +10,18 @@
 ## TOC
 
 - [TOC](#TOC)
-  - [Architecture](#Architecture)
+  - [Architecture](#architecture)
+  - [Concepts](#concepts)
+  - [Docker Quickstart](#docker-quickstart)
+  - [Installation](#installation)
+  - [Configuration](#configuration)
+  - [Guides](#guides)
+  - [Administration](#administration)
+  - [Community & Communication](#community--communication)
 
 ## Architecture
+
+An InfluxDB Cluster installation consists of two separate groups of processes: data nodes and meta nodes. Communication within a cluster looks like this:
 
 ![architecture.png](https://iili.io/Vw1XTB.png)
 
@@ -20,19 +29,119 @@ Network Architecture:
 
 ![network-architecture](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)
 
-## Deployment
+The meta nodes communicate with each other via a TCP protocol and the Raft consensus protocol that all use port `8089` by default. This port must be reachable between the meta nodes. The meta nodes also expose an HTTP API bound to port `8091` by default that the `influxd-ctl` command uses.
+
+Data nodes communicate with each other through a TCP protocol that is bound to port `8088`. Data nodes communicate with the meta nodes through their HTTP API bound to `8091`. These ports must be reachable between the meta and data nodes.
+
+Within a cluster, all meta nodes must communicate with all other meta nodes. All data nodes must communicate with all other data nodes and all meta nodes.
+
+## Concepts
+
+### Clustering
+
+Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/). Especially, look out for 
+
+- [Where data lives](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#where-data-lives)
+- [Optimal server counts](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#optimal-server-counts)
+- [Writes in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#writes-in-a-cluster): [Shard groups](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#shard-groups), [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency), [Hinted handoff](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#hinted-handoff)
+- [Queries in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#queries-in-a-cluster)
+
+### Glossary
+
+Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/glossary/). Especially, look out for
+
+- [replication factor](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/glossary/#replication-factor)
+
+## Docker Quickstart
+
+### Start cluster by docker compose
+
+Download [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml) in [docker/quick](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick)
+
+```
+docker-compose up -d
+docker exec -it influxdb-meta-01 bash
+influxd-ctl add-meta influxdb-meta-01:8091
+influxd-ctl add-meta influxdb-meta-02:8091
+influxd-ctl add-meta influxdb-meta-03:8091
+influxd-ctl add-data influxdb-data-01:8088
+influxd-ctl add-data influxdb-data-02:8088
+influxd-ctl show
+```
+
+### Create your first database
+
+```
+curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATABASE mydb"
+```
+
+### Insert some data
+```
+curl -XPOST "http://influxdb-data-01:8086/write?db=mydb" \
+-d 'cpu,host=server01,region=uswest load=42 1434055562000000000'
+
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+-d 'cpu,host=server02,region=uswest load=78 1434055562000000000'
+
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+-d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
+```
+
+### Query for the data
+```
+curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
+--data-urlencode "q=SELECT * FROM cpu WHERE host='server01' AND time < now() - 1d"
+```
+
+### Analyze the data
+```
+curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
+--data-urlencode "q=SELECT mean(load) FROM cpu WHERE region='uswest'"
+```
+
+## Installation
+
+We recommend installing InfluxDB Cluster using one of the [pre-built releases](https://github.com/chengshiwen/influxdb-cluster/releases).
+
+Complete the following steps to install an InfluxDB Cluster in your own environment:
+
+1. [Install InfluxDB Cluster meta nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/meta_node_installation/)
+2. [Install InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/data_node_installation/)
+
+> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise.
 
 ### Meta node setup
 
+#### 0. Requirements
+
 The Production Installation process sets up three meta nodes, with each meta node running on its own server.
 
-InfluxDB Cluster requires at least three meta nodes and an odd number of meta nodes for high availability and redundancy.
+InfluxDB Cluster requires **at least three meta nodes** and **an odd number of meta nodes** for high availability and redundancy.
+
+> **Note a**: InfluxDB Cluster does not recommend having more than three meta nodes unless your servers or the communication between the servers have chronic reliability issues.
+
+> **Note b**: Deploying multiple meta nodes on the same server is strongly discouraged since it creates a larger point of potential failure if that particular server is unresponsive. InfluxDB Cluster recommends deploying meta nodes on relatively small footprint servers.
+
+> **Note c**: To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
 
 > Suppose there are three servers: `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03`.
 
-> To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
+**Ports**: Meta nodes communicate over ports `8088`, `8089`, and `8091`.
 
-#### Edit the configuration file
+#### 1. Add appropriate DNS entries for each of your servers
+
+Ensure that your servers' hostnames and IP addresses are added to your network’s DNS environment.
+
+> **Verification steps**:
+>
+> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> ```
+> ping -qc 1 influxdb-meta-01
+> ping -qc 1 influxdb-meta-02
+> ping -qc 1 influxdb-meta-03
+> ```
+
+#### 2. Edit the configuration file
 
 In `/etc/influxdb/influxdb-meta.conf`:
 
@@ -42,7 +151,7 @@ In `/etc/influxdb/influxdb-meta.conf`:
 hostname="<influxdb-meta-0x>"
 ```
 
-#### Start the meta services
+#### 3. Start the meta services
 
 Start the meta service on server `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03` respectively
 
@@ -50,7 +159,7 @@ Start the meta service on server `influxdb-meta-01`, `influxdb-meta-02` and `inf
 /usr/bin/influxd-meta -config /etc/influxdb/influxdb-meta.conf
 ```
 
-#### Join the meta nodes to the cluster
+#### 4. Join the meta nodes to the cluster
 
 From one and only one meta node, join all meta nodes including itself. In our example, from `influxdb-meta-01`, run:
 
@@ -60,18 +169,61 @@ influxd-ctl add-meta influxdb-meta-02:8091
 influxd-ctl add-meta influxdb-meta-03:8091
 ```
 
+The expected output is:
+
+```
+Added meta node x at influxdb-meta-0x:8091
+```
+
+> **Verification steps**:
+>
+> Issue the following command on any meta node:
+> ```
+> influxd-ctl show
+> ```
+> The expected output is:
+> ```
+> Data Nodes
+> ==========
+> ID	TCP Address
+> 
+> Meta Nodes
+> ==========
+> ID	TCP Address
+> 1 	 influxdb-meta-01:8091
+> 2 	 influxdb-meta-02:8091
+> 3 	 influxdb-meta-03:8091
+> ```
+
 ### Data node setup
+
+#### 0. Requirements
 
 The Production Installation process sets up two data nodes and each data node runs on its own server.
 
-InfluxDB Cluster requires at least two data nodes for high availability and redundancy.
+InfluxDB Cluster requires **at least two data nodes** for high availability and redundancy.
+
+> **Note a**: that there is no requirement for each data node to run on its own server. However, best practices are to deploy each data node on a dedicated server.
+
+> **Note b**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
 
 > Suppose there are two servers: `influxdb-data-01` and `influxdb-data-02`.
 
-> Load balancer: InfluxDB Cluster does not function as a load balancer.
-> You will need to configure your own load balancer to send client traffic to the data nodes on port 8086 (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
+**Ports**: Data nodes communicate over ports `8088`, `8089`, and `8091`.
 
-#### Edit the configuration file
+#### 1. Add appropriate DNS entries for each of your servers
+
+Ensure that your servers' hostnames and IP addresses are added to your network’s DNS environment.
+
+> **Verification steps**:
+>
+> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> ```
+> ping -qc 1 influxdb-data-01
+> ping -qc 1 influxdb-data-02
+> ```
+
+#### 2. Edit the configuration file
 
 In `/etc/influxdb/influxdb.conf`:
 
@@ -81,7 +233,7 @@ In `/etc/influxdb/influxdb.conf`:
 hostname="<influxdb-data-0x>"
 ```
 
-#### Start the data service
+#### 3. Start the data service
 
 Start the data service on server `influxdb-data-01` and `influxdb-data-02` respectively
 
@@ -89,7 +241,10 @@ Start the data service on server `influxdb-data-01` and `influxdb-data-02` respe
 /usr/bin/influxd -config /etc/influxdb/influxdb.conf
 ```
 
-#### Join the data nodes to the cluster
+#### 4. Join the data nodes to the cluster
+
+> You should join your data nodes to the cluster only when you are adding a brand new node, either during the initial creation of your cluster or when growing the number of data nodes.
+> If you are replacing an existing data node with `influxd-ctl update-data`, skip the rest of this guide.
 
 Run the `add-data` command once and only once for each data node you are joining to the cluster:
 
@@ -98,15 +253,43 @@ influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
 
+The expected output is:
+
+```
+Added data node y at influxdb-data-0x:8088
+```
+
+> **Verification steps**:
+>
+> Issue the following command on any meta node:
+> ```
+> influxd-ctl show
+> ```
+> The expected output is:
+> ```
+> Data Nodes
+> ==========
+> ID	TCP Address
+> 4 	 influxdb-data-01:8088
+> 5 	 influxdb-data-02:8088
+> 
+> Meta Nodes
+> ==========
+> ID	TCP Address
+> 1 	 influxdb-meta-01:8091
+> 2 	 influxdb-meta-02:8091
+> 3 	 influxdb-meta-03:8091
+> ```
+
 ## Configuration
 
 ### Configure Cluster
 
 Please refer to
 
-- [Configure InfluxDB Enterprise clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
-- [Configure InfluxDB Enterprise data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
-- [Configure InfluxDB Enterprise meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
+- [Configure InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
+- [Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
+- [Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
 
 > **Note**: The configuration of InfluxDB Cluster is almost the same as that of InfluxDB Enterprise,
 > The only difference is that InfluxDB Cluster uses `[coordinator]` setting, while InfluxDB Enterprise uses `[cluster]`.
@@ -148,7 +331,6 @@ gossip-frequency
 ```
 
 Meta node:
-
 ```
 [meta]
   auth-enabled
@@ -161,6 +343,64 @@ Meta node:
   shared-secret
   internal-shared-secret
 ```
+
+## Guides
+
+### Migrate InfluxDB OSS to InfluxDB Cluster
+
+Please refer to: [Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/migration/)
+
+### Replace cluster nodes
+
+Please refer to: [Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/replacing-nodes/)
+
+### Rebalance clusters
+
+> **Note: Not yet supported**
+
+Please refer to: [Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/rebalance/)
+
+### Hardware sizing guidelines
+
+Please refer to: [Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/hardware_sizing/)
+
+### Enable HTTPS
+
+> **Note: Limited support**
+
+Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/https_setup/)
+
+## Administration
+
+### Manage clusters
+
+> **Note: Limited support**
+
+Please refer to: [Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/cluster-commands/)
+
+### Upgrade
+
+Please refer to: [Upgrade InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/upgrading/)
+
+### Use Anti-entropy service
+
+> **Note: Not yet supported**
+
+Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/anti-entropy/)
+
+### Back up and restore
+
+> **Note: Not yet supported**
+
+Please refer to: [Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/)
+
+### Log and trace
+
+Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/logs/)
+
+### Rename hosts
+
+Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
 
 ## Community & Communication
 
