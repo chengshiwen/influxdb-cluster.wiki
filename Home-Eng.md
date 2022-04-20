@@ -14,7 +14,7 @@
 
 ## Architecture
 
-[[image/architecture.png]]
+![architecture.png](https://iili.io/Vw1XTB.png)
 
 Network Architecture:
 

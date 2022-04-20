@@ -14,7 +14,7 @@
 
 ## 架构
 
-[[image/architecture.png]]
+![architecture.png](https://iili.io/Vw1XTB.png)
 
 网络架构图：
 
