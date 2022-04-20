@@ -11,6 +11,13 @@
 
 - [目录](#目录)
   - [架构](#架构)
+  - [概念](#概念)
+  - [Docker 快速开始](#docker-快速开始)
+  - [安装](#安装)
+  - [配置](#配置)
+  - [管理指南](#管理指南)
+  - [相关项目](#相关项目)
+  - [社区 & 交流](#社区--交流)
 
 ## 架构
 
@@ -20,7 +27,56 @@
 
 ![network-architecture](https://docs.influxdata.com/img/enterprise/1-8-network-diagram.png)
 
-## 部署
+## 概念
+
+## Docker 快速开始
+
+### Start cluster by docker compose
+
+Download [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml) in [docker/quick](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick)
+
+```
+docker-compose up -d
+docker exec -it influxdb-meta-01 bash
+influxd-ctl add-meta influxdb-meta-01:8091
+influxd-ctl add-meta influxdb-meta-02:8091
+influxd-ctl add-meta influxdb-meta-03:8091
+influxd-ctl add-data influxdb-data-01:8088
+influxd-ctl add-data influxdb-data-02:8088
+influxd-ctl show
+```
+
+### Create your first database
+
+```
+curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATABASE mydb"
+```
+
+### Insert some data
+```
+curl -XPOST "http://influxdb-data-01:8086/write?db=mydb" \
+-d 'cpu,host=server01,region=uswest load=42 1434055562000000000'
+
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+-d 'cpu,host=server02,region=uswest load=78 1434055562000000000'
+
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+-d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
+```
+
+### Query for the data
+```
+curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
+--data-urlencode "q=SELECT * FROM cpu WHERE host='server01' AND time < now() - 1d"
+```
+
+### Analyze the data
+```
+curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
+--data-urlencode "q=SELECT mean(load) FROM cpu WHERE region='uswest'"
+```
+
+## 安装
 
 ### Meta node setup
 
@@ -160,6 +216,10 @@ Meta 节点:
   shared-secret
   internal-shared-secret
 ```
+
+## 管理指南
+
+## 相关项目
 
 ## 社区 & 交流
 

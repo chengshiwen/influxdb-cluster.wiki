@@ -15,8 +15,7 @@
   - [Docker Quickstart](#docker-quickstart)
   - [Installation](#installation)
   - [Configuration](#configuration)
-  - [Guides](#guides)
-  - [Administration](#administration)
+  - [Administration Guides](#administration-guides)
   - [Related Projects](#related-projects)
   - [Community & Communication](#community--communication)
 
@@ -353,7 +352,7 @@ Meta node:
   internal-shared-secret
 ```
 
-## Guides
+## Administration Guides
 
 ### Migrate InfluxDB OSS to InfluxDB Cluster
 
@@ -378,8 +377,6 @@ Please refer to: [Hardware sizing guidelines](https://docs.influxdata.com/enterp
 > **Note: Limited support**
 
 Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/https_setup/)
-
-## Administration
 
 ### Manage clusters
 
