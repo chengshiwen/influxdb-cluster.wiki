@@ -118,12 +118,12 @@ The Production Installation process sets up three meta nodes, with each meta nod
 
 InfluxDB Cluster requires **at least three meta nodes** and **an odd number of meta nodes** for high availability and redundancy.
 
-> **Note a**: InfluxDB Cluster does not recommend having more than three meta nodes unless your servers or the communication between the servers have chronic reliability issues.
-
-> **Note b**: Deploying multiple meta nodes on the same server is strongly discouraged since it creates a larger point of potential failure if that particular server is unresponsive. InfluxDB Cluster recommends deploying meta nodes on relatively small footprint servers.
-
-> **Note c**: To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
-
+> **Note 1**: InfluxDB Cluster does not recommend having more than three meta nodes unless your servers or the communication between the servers have chronic reliability issues.
+>
+> **Note 2**: Deploying multiple meta nodes on the same server is strongly discouraged since it creates a larger point of potential failure if that particular server is unresponsive. InfluxDB Cluster recommends deploying meta nodes on relatively small footprint servers.
+>
+> **Note 3**: To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
+>
 > Suppose there are three servers: `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03`.
 
 **Ports**: Meta nodes communicate over ports `8088`, `8089`, and `8091`.
@@ -207,10 +207,10 @@ The Production Installation process sets up two data nodes and each data node ru
 
 InfluxDB Cluster requires **at least two data nodes** for high availability and redundancy.
 
-> **Note a**: that there is no requirement for each data node to run on its own server. However, best practices are to deploy each data node on a dedicated server.
-
-> **Note b**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
-
+> **Note 1**: that there is no requirement for each data node to run on its own server. However, best practices are to deploy each data node on a dedicated server.
+>
+> **Note 2**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
+>
 > Suppose there are two servers: `influxdb-data-01` and `influxdb-data-02`.
 
 **Ports**: Data nodes communicate over ports `8088`, `8089`, and `8091`.
@@ -422,7 +422,7 @@ Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/
 | [jasonjoo2010/chronus](https://github.com/jasonjoo2010/chronus)                 | ![GitHub stars](https://img.shields.io/github/stars/jasonjoo2010/chronus.svg?label=)         | InfluxDB cluster based on version 1.8.3                   | Program design and behavior differ from InfluxDB Enterprise, many features are missing, not ready for production                          |
 
 > **Note 1**: [freetsdb/freetsdb/issues/7](https://github.com/freetsdb/freetsdb/issues/7), [freetsdb/freetsdb/issues/8](https://github.com/freetsdb/freetsdb/issues/8), [freetsdb/freetsdb/issues/9](https://github.com/freetsdb/freetsdb/issues/9)
-
+>
 > **Note 2**: [shell909090/influx-proxy/issues/111](https://github.com/shell909090/influx-proxy/issues/111)
 
 ## Community & Communication
