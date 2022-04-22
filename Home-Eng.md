@@ -429,4 +429,5 @@ Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/
 
 - Email: chengshiwen@apache.org
 - [GitHub Issues](https://github.com/chengshiwen/influxdb-cluster/issues)
-- [DingTalk Group](https://page.dingtalk.com/wow/dingtalk/act/en-home): TBD (Chinese)
+- [DingTalk Group](https://page.dingtalk.com/wow/dingtalk/act/en-home): `41579095` (Chinese)
+- [WeChat Group](https://www.wechat.com/en): Broker (WeChat ID `shiwen-asst`) will add you into the user group (Chinese)
