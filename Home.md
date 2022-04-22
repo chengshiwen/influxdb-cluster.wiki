@@ -101,17 +101,49 @@ curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=my
 
 ## 安装
 
+我们建议使用 [预构建版本](https://github.com/chengshiwen/influxdb-cluster/releases) 的一个来安装 InfluxDB Cluster。
+
+完成以下步骤以在您自己的环境中安装 InfluxDB 集群：
+
+1. [安装 InfluxDB 集群 Meta 节点 / Install InfluxDB Cluster meta nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/meta_node_installation/)
+2. [安装 InfluxDB 集群 Data 节点 / Install InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/data_node_installation/)
+
+> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同。
+
 ### Meta node setup
+
+#### 0. Requirements
 
 The Production Installation process sets up three meta nodes, with each meta node running on its own server.
 
-InfluxDB Cluster requires at least three meta nodes and an odd number of meta nodes for high availability and redundancy.
+InfluxDB Cluster requires **at least three meta nodes** and **an odd number of meta nodes** for high availability and redundancy.
 
+> **Note 1**: InfluxDB Cluster does not recommend having more than three meta nodes unless your servers or the communication between the servers have chronic reliability issues.
+>
+> **Note 2**: Deploying multiple meta nodes on the same server is strongly discouraged since it creates a larger point of potential failure if that particular server is unresponsive. InfluxDB Cluster recommends deploying meta nodes on relatively small footprint servers.
+>
+> **Note 3**: To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
+>
 > Suppose there are three servers: `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03`.
 
-> To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
+**Ports**: Meta nodes communicate over ports `8088`, `8089`, and `8091`.
 
-#### Edit the configuration file
+#### 1. Add appropriate DNS entries for each of your servers
+
+> **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
+
+Ensure that your servers' hostnames and IP addresses are added to your network’s DNS environment.
+
+> **Verification steps**:
+>
+> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> ```
+> ping -qc 1 influxdb-meta-01
+> ping -qc 1 influxdb-meta-02
+> ping -qc 1 influxdb-meta-03
+> ```
+
+#### 2. Edit the configuration file
 
 In `/etc/influxdb/influxdb-meta.conf`:
 
@@ -121,7 +153,9 @@ In `/etc/influxdb/influxdb-meta.conf`:
 hostname="<influxdb-meta-0x>"
 ```
 
-#### Start the meta services
+> **Note**: Setting `hostname` to an IP address also works well.
+
+#### 3. Start the meta services
 
 Start the meta service on server `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03` respectively
 
@@ -129,7 +163,7 @@ Start the meta service on server `influxdb-meta-01`, `influxdb-meta-02` and `inf
 /usr/bin/influxd-meta -config /etc/influxdb/influxdb-meta.conf
 ```
 
-#### Join the meta nodes to the cluster
+#### 4. Join the meta nodes to the cluster
 
 From one and only one meta node, join all meta nodes including itself. In our example, from `influxdb-meta-01`, run:
 
@@ -139,28 +173,75 @@ influxd-ctl add-meta influxdb-meta-02:8091
 influxd-ctl add-meta influxdb-meta-03:8091
 ```
 
+The expected output is:
+
+```
+Added meta node x at influxdb-meta-0x:8091
+```
+
+> **Verification steps**:
+>
+> Issue the following command on any meta node:
+> ```
+> influxd-ctl show
+> ```
+> The expected output is:
+> ```
+> Data Nodes
+> ==========
+> ID  TCP Address
+>
+> Meta Nodes
+> ==========
+> ID  TCP Address
+> 1    influxdb-meta-01:8091
+> 2    influxdb-meta-02:8091
+> 3    influxdb-meta-03:8091
+> ```
+
 ### Data node setup
+
+#### 0. Requirements
 
 The Production Installation process sets up two data nodes and each data node runs on its own server.
 
-InfluxDB Cluster requires at least two data nodes for high availability and redundancy.
+InfluxDB Cluster requires **at least two data nodes** for high availability and redundancy.
 
+> **Note 1**: that there is no requirement for each data node to run on its own server. However, best practices are to deploy each data node on a dedicated server.
+>
+> **Note 2**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
+>
 > Suppose there are two servers: `influxdb-data-01` and `influxdb-data-02`.
 
-> Load balancer: InfluxDB Cluster does not function as a load balancer.
-> You will need to configure your own load balancer to send client traffic to the data nodes on port 8086 (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
+**Ports**: Data nodes communicate over ports `8088`, `8089`, and `8091`.
 
-#### Edit the configuration file
+#### 1. Add appropriate DNS entries for each of your servers
+
+> **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
+
+Ensure that your servers' hostnames and IP addresses are added to your network’s DNS environment.
+
+> **Verification steps**:
+>
+> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> ```
+> ping -qc 1 influxdb-data-01
+> ping -qc 1 influxdb-data-02
+> ```
+
+#### 2. Edit the configuration file
 
 In `/etc/influxdb/influxdb.conf`:
 
-* Uncomment `hostname` at the top of the file and set it to the full hostname of the data node.
+* Uncomment `hostname` and set to the full hostname of the data node.
 
 ```
 hostname="<influxdb-data-0x>"
 ```
 
-#### Start the data service
+> **Note**: Setting `hostname` to an IP address also works well.
+
+#### 3. Start the data service
 
 Start the data service on server `influxdb-data-01` and `influxdb-data-02` respectively
 
@@ -168,7 +249,10 @@ Start the data service on server `influxdb-data-01` and `influxdb-data-02` respe
 /usr/bin/influxd -config /etc/influxdb/influxdb.conf
 ```
 
-#### Join the data nodes to the cluster
+#### 4. Join the data nodes to the cluster
+
+> You should join your data nodes to the cluster only when you are adding a brand new node, either during the initial creation of your cluster or when growing the number of data nodes.
+> If you are replacing an existing data node with `influxd-ctl update-data`, skip the rest of this guide.
 
 Run the `add-data` command once and only once for each data node you are joining to the cluster:
 
@@ -177,15 +261,43 @@ influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
 
+The expected output is:
+
+```
+Added data node y at influxdb-data-0x:8088
+```
+
+> **Verification steps**:
+>
+> Issue the following command on any meta node:
+> ```
+> influxd-ctl show
+> ```
+> The expected output is:
+> ```
+> Data Nodes
+> ==========
+> ID  TCP Address
+> 4    influxdb-data-01:8088
+> 5    influxdb-data-02:8088
+>
+> Meta Nodes
+> ==========
+> ID  TCP Address
+> 1    influxdb-meta-01:8091
+> 2    influxdb-meta-02:8091
+> 3    influxdb-meta-03:8091
+> ```
+
 ## 配置
 
 ### 配置集群
 
 请参考
 
-- [Configure InfluxDB Enterprise clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
-- [Configure InfluxDB Enterprise data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
-- [Configure InfluxDB Enterprise meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
+- [配置 InfluxDB 集群 / Configure InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
+- [配置 InfluxDB 集群 Data 节点 / Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
+- [配置 InfluxDB 集群 Meta 节点 / Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
 
 > **Note**: InfluxDB Cluster 的配置项几乎和 InfluxDB Enterprise 完全一样,
 > 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`.

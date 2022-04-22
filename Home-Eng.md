@@ -39,7 +39,7 @@ Within a cluster, all meta nodes must communicate with all other meta nodes. All
 
 ### Clustering
 
-Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/). Especially, look out for 
+Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/). Especially, look out for
 
 - [Where data lives](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#where-data-lives)
 - [Optimal server counts](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#optimal-server-counts)
@@ -190,7 +190,7 @@ Added meta node x at influxdb-meta-0x:8091
 > Data Nodes
 > ==========
 > ID	TCP Address
-> 
+>
 > Meta Nodes
 > ==========
 > ID	TCP Address
@@ -280,7 +280,7 @@ Added data node y at influxdb-data-0x:8088
 > ID	TCP Address
 > 4 	 influxdb-data-01:8088
 > 5 	 influxdb-data-02:8088
-> 
+>
 > Meta Nodes
 > ==========
 > ID	TCP Address
