@@ -7,14 +7,9 @@
 ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=github%20stars&logo=github)
 [![Docker pulls](https://img.shields.io/docker/pulls/chengshiwen/influxdb.svg)](https://hub.docker.com/r/chengshiwen/influxdb)
 
-目录
-
 - [Meta 节点配置设置](#meta-节点配置设置)
-
   - [全局选项](#全局选项)
-
   - [Meta 设置 `[meta]`](#meta-设置)
-
   - [TLS 设置 `[tls]`](#tls-设置)
 
 ## Meta 节点配置设置
