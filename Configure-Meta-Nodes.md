@@ -20,7 +20,7 @@
 
 #### `reporting-disabled = false`
 
-`reporting-disabled` 选项每 24 小时将数据报告打印输出到日志中。每个报告包括一个随机生成的标识符、操作系统、架构、InfluxDB Cluster 版本以及 database、measurement 和唯一 series 的数量。要禁用报告，请将此选项设置为 `true`。
+每 24 小时将数据报告打印输出到日志中。每个报告包括一个随机生成的标识符、操作系统、架构、InfluxDB Cluster 版本等。要禁用报告，请将此选项设置为 `true`。
 
 环境变量: `INFLUXDB_REPORTING_DISABLED`
 
