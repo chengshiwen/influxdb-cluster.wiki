@@ -7,9 +7,13 @@
 ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=github%20stars&logo=github)
 [![Docker pulls](https://img.shields.io/docker/pulls/chengshiwen/influxdb.svg)](https://hub.docker.com/r/chengshiwen/influxdb)
 
+InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterprise 的开源替代方案
+
 ## 目录
 
 - [目录](#目录)
+  - [简介](#简介)
+  - [特性](#特性)
   - [架构](#架构)
   - [概念](#概念)
   - [Docker 快速开始](#docker-快速开始)
@@ -18,6 +22,23 @@
   - [管理指南](#管理指南)
   - [相关项目](#相关项目)
   - [社区 & 交流](#社区--交流)
+
+## 简介
+
+InfluxDB Cluster 是一个开源的 **时间序列数据库**，**没有外部依赖**。它对于记录指标、事件和执行分析很有用。
+
+InfluxDB Cluster 启发于 [InfluxDB Enterprise](https://docs.influxdata.com/enterprise_influxdb/v1.8/)、[InfluxDB v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 和 [InfluxDB v0.11.1](https://github.com/influxdata/influxdb/tree/v0.11.1)，旨在替代 InfluxDB Enterprise。
+
+InfluxDB Cluster 易于维护，可以与上游 [InfluxDB 1.x](https://github.com/influxdata/influxdb/tree/master-1.x) 保持实时更新。
+
+## 特性
+
+- 内置 [HTTP API](https://docs.influxdata.com/influxdb/latest/guides/writing_data/)，无需编写任何服务器端代码即可启动和运行。
+- 数据可以被记录 tag，允许非常灵活的查询。
+- 类似 SQL 的查询语言。
+- 集群支持开箱即用，因此处理数据可以水平扩展以。**集群目前处于生产就绪状态**。
+- 易于安装和管理，数据写入查询速度快。
+- 旨在实时回答查询。这意味着每个数据点在到来时都会被计算索引，并且在 < 100 毫秒内返回的查询中立即可用。
 
 ## 架构
 

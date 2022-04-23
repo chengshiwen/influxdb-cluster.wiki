@@ -12,7 +12,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
 ## TOC
 
 - [TOC](#TOC)
-  - [Description](#description)
+  - [Introduction](#introduction)
   - [Features](#features)
   - [Architecture](#architecture)
   - [Concepts](#concepts)
@@ -23,7 +23,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Related Projects](#related-projects)
   - [Community & Communication](#community--communication)
 
-## Description
+## Introduction
 
 InfluxDB Cluster is an open source **time series database** with **no external dependencies**. It's useful for recording metrics, events, and performing analytics.
 
@@ -33,14 +33,12 @@ InfluxDB Cluster is easy to maintain, and can be updated in real time with upstr
 
 ## Features
 
-* Built-in [HTTP API](https://docs.influxdata.com/influxdb/latest/guides/writing_data/) so you don't have to write any server side code to get up and running.
-* Data can be tagged, allowing very flexible querying.
-* SQL-like query language.
-* Clustering is supported out of the box, so that you can scale horizontally to handle your data. **Clustering is currently in production state.**
-* Simple to install and manage, and fast to get data in and out.
-* It aims to answer queries in real-time. That means every data point is
-  indexed as it comes in and is immediately available in queries that
-  should return in < 100ms.
+- Built-in [HTTP API](https://docs.influxdata.com/influxdb/latest/guides/writing_data/) so you don't have to write any server side code to get up and running.
+- Data can be tagged, allowing very flexible querying.
+- SQL-like query language.
+- Clustering is supported out of the box, so that you can scale horizontally to handle your data. **Clustering is currently in production state.**
+- Simple to install and manage, and fast to get data in and out.
+- It aims to answer queries in real-time. That means every data point is indexed as it comes in and is immediately available in queries that should return in < 100ms.
 
 ## Architecture
 
