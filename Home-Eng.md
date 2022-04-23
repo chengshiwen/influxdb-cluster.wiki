@@ -77,7 +77,7 @@ Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1.8
 
 ### Start cluster by docker compose
 
-Download [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml) in [docker/quick](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick)
+Download [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml):
 
 ```
 docker-compose up -d
