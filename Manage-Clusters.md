@@ -11,9 +11,9 @@ InfluxDB Cluster 包括两个用于与集群交互和管理的实用工具
 
 - [语法](#语法)
 - [全局选项](#全局选项)
-  - [`-bind`](#bind)
-  - [`-bind-tls`](#bind-tls)
-  - [`-k`](#k)
+  - [`-bind`](#--bind--)
+  - [`-bind-tls`](#--bind-tls-)
+  - [`-k`](#--k-)
 - [命令](#命令)
   - [`add-data`](#add-data)
   - [`add-meta`](#add-meta)
@@ -32,15 +32,15 @@ influxd-ctl [ global-options ] <command> [ arguments ]
 
 可选参数在括号中
 
-#### [ -bind <hostname>:<port> ]
+#### [ `-bind <hostname>:<port>` ]
 
 指定要连接的 Meta 节点的绑定 HTTP 地址，默认值为 `localhost:8091`。
 
-#### [ -bind-tls ]
+#### [ `-bind-tls` ]
 
 使用 TLS。如果您启用了 HTTPS，则必须使用此参数才能连接到 Meta 节点。
 
-#### [ -k ]
+#### [ `-k` ]
 
 跳过证书验证；将此参数与自签名证书一起使用。如果未指定 `-bind-tls`，则忽略 `-k`。
 
@@ -136,7 +136,7 @@ influxd-ctl remove-data [ -force ] <data-node-TCP-bind-address>
 
 可选参数在括号中
 
-##### [ -force ]
+##### [ `-force` ]
 
 强制删除 Data 节点。如果 Data 节点进程未运行，请使用 `-force`。
 
@@ -167,15 +167,15 @@ influxd-ctl remove-meta [ -force | -tcpAddr <meta-node-TCP-bind_address> | -y ] 
 
 可选参数在括号中
 
-##### [ -force ]
+##### [ `-force` ]
 
 强制删除 Meta 节点。如果 Meta 节点进程未运行，且节点不可访问且不可恢复，则使用 `-force`。如果 Meta 节点在被 `-force` 删除后重新启动，它可能会干扰集群。此参数需要 `-tcpAddr` 参数。
 
-##### [ -tcpAddr <meta-node-TCP-bind_address> ]
+##### [ `-tcpAddr <meta-node-TCP-bind_address>` ]
 
 要从集群中删除的 Meta 节点的 TCP 地址。将此参数与 `-force` 参数一起使用。
 
-##### [ -y ]
+##### [ `-y` ]
 
 对所有提示假定 `Yes`。
 
