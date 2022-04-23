@@ -70,7 +70,7 @@ influxd config -config /etc/influxdb/influxdb.conf.old > /etc/influxdb/influxdb.
 
 - 将环境变量 `INFLUXDB_META_CONFIG_PATH` 和 `INFLUXDB_CONFIG_PATH` 设置为配置文件的路径并启动该进程。
 
-  要设置 `INFLUXDB_META_CONFIG_PATH` 环境变量并使用 `INFLUXDB_META_CONFIG_PATH` 作为配置文件路径启动 Data 进程：
+  要设置 `INFLUXDB_META_CONFIG_PATH` 环境变量并使用 `INFLUXDB_META_CONFIG_PATH` 作为配置文件路径启动 Meta 进程：
 
   ```
     export INFLUXDB_META_CONFIG_PATH=/root/influxdb-meta.generated.conf
