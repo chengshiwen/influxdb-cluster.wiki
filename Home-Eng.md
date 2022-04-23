@@ -105,10 +105,7 @@ We recommend installing InfluxDB Cluster using one of the [pre-built releases](h
 
 Complete the following steps to install an InfluxDB Cluster in your own environment:
 
-1. [Install InfluxDB Cluster meta nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/meta_node_installation/)
-2. [Install InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/data_node_installation/)
-
-> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise.
+> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise, please refer to [Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/).
 
 ### Meta node setup
 
@@ -252,7 +249,7 @@ Start the data service on server `influxdb-data-01` and `influxdb-data-02` respe
 #### 4. Join the data nodes to the cluster
 
 > You should join your data nodes to the cluster only when you are adding a brand new node, either during the initial creation of your cluster or when growing the number of data nodes.
-> If you are replacing an existing data node with `influxd-ctl update-data`, skip the rest of this guide.
+> If you are replacing an existing data node with `influxd-ctl update-data`, skip the rest of this step.
 
 Run the `add-data` command once and only once for each data node you are joining to the cluster:
 

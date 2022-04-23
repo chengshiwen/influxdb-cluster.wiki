@@ -249,7 +249,7 @@ hostname="<influxdb-data-0x>"
 #### 4. 将 Data 节点加入集群
 
 > 只有在添加全新节点时才应将 Data 节点加入集群，无论是在集群的初始创建期间还是在增加 Data 节点数量时。
-> 如果您要使用 `influxd-ctl update-data` 替换现有 Data 节点，请跳过本指南的其余部分。
+> 如果您要使用 `influxd-ctl update-data` 替换现有 Data 节点，请跳过本步骤的其余部分。
 
 对要加入集群的每个 Data 节点运行一次且仅一次的 `add-data` 命令：
 
