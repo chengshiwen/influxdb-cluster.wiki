@@ -110,62 +110,62 @@ curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=my
 
 > **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同。
 
-### Meta node setup
+### Meta 节点设置
 
-#### 0. Requirements
+#### 0. 要求
 
-The Production Installation process sets up three meta nodes, with each meta node running on its own server.
+生产环境安装过程设置三个 Meta 节点，每个 Meta 节点在自己的服务器上运行。
 
-InfluxDB Cluster requires **at least three meta nodes** and **an odd number of meta nodes** for high availability and redundancy.
+InfluxDB Cluster 需要 **至少三个 Meta 节点** 和 **奇数个 Meta 节点** 以实现高可用和冗余。
 
-> **Note 1**: InfluxDB Cluster does not recommend having more than three meta nodes unless your servers or the communication between the servers have chronic reliability issues.
+> **注 1**：InfluxDB Cluster 不建议超过三个 Meta 节点，除非您的服务器之间的通信存在长期可靠性问题。
 >
-> **Note 2**: Deploying multiple meta nodes on the same server is strongly discouraged since it creates a larger point of potential failure if that particular server is unresponsive. InfluxDB Cluster recommends deploying meta nodes on relatively small footprint servers.
+> **注 2**：强烈建议不要在同一服务器上部署多个 Meta 节点，因为如果该特定服务器无响应，它会产生更大的潜在故障。InfluxDB Cluster 建议在占用空间相对较小的服务器上部署 Meta 节点。
 >
-> **Note 3**: To start the cluster with a single meta node, pass the `-single-server` flag when starting the single meta node.
+> **注 3**：要使用单个 Meta 节点启动集群，请在启动单个 Meta 节点时传递 `-single-server` 标志。
 >
-> Suppose there are three servers: `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03`.
+> 假设有三台服务器：`influxdb-meta-01`, `influxdb-meta-02` 和 `influxdb-meta-03`。
 
-**Ports**: Meta nodes communicate over ports `8088`, `8089`, and `8091`.
+**端口**: Meta 节点通过端口 `8088`、`8089` 和 `8091` 进行通信。
 
-#### 1. Add appropriate DNS entries for each of your servers
+#### 1. 为每个服务器添加适当的 DNS 条目
 
-> **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
+> **注**: 如果您只想使用 IP 地址而不是主机名，请跳过当前步骤并转到步骤 2。
 
-Ensure that your servers' hostnames and IP addresses are added to your network’s DNS environment.
+确保将服务器的主机名和 IP 地址添加到网络的 DNS 环境中。
 
-> **Verification steps**:
+> **验证步骤**:
 >
-> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> 在继续安装之前，请在每台服务器上验证其他服务器是否可解析。下面是一组使用 `ping` 的 shell 命令示例：
 > ```
 > ping -qc 1 influxdb-meta-01
 > ping -qc 1 influxdb-meta-02
 > ping -qc 1 influxdb-meta-03
 > ```
 
-#### 2. Edit the configuration file
+#### 2. 编辑配置文件
 
-In `/etc/influxdb/influxdb-meta.conf`:
+在 `/etc/influxdb/influxdb-meta.conf`:
 
-* Uncomment `hostname` and set to the full hostname of the meta node.
+* 取消注释 `hostname` 并设置为 Meta 节点的完整主机名。
 
 ```
 hostname="<influxdb-meta-0x>"
 ```
 
-> **Note**: Setting `hostname` to an IP address also works well.
+> **注意**: 将 `hostname` 设置为 IP 地址也同样有效。
 
-#### 3. Start the meta services
+#### 3. 启动 Meta 服务
 
-Start the meta service on server `influxdb-meta-01`, `influxdb-meta-02` and `influxdb-meta-03` respectively
+分别在服务器 `influxdb-meta-01`、`influxdb-meta-02` 和 `influxdb-meta-03` 上启动 Meta 服务
 
 ```
 /usr/bin/influxd-meta -config /etc/influxdb/influxdb-meta.conf
 ```
 
-#### 4. Join the meta nodes to the cluster
+#### 4. 将 Meta 节点加入集群
 
-From one and only one meta node, join all meta nodes including itself. In our example, from `influxdb-meta-01`, run:
+在一个 Meta 节点上，加入所有 Meta 节点，包括它自己。在我们的示例中，从 `influxdb-meta-01` 运行：
 
 ```
 influxd-ctl add-meta influxdb-meta-01:8091
@@ -173,15 +173,15 @@ influxd-ctl add-meta influxdb-meta-02:8091
 influxd-ctl add-meta influxdb-meta-03:8091
 ```
 
-The expected output is:
+预期的输出是：
 
 ```
 Added meta node x at influxdb-meta-0x:8091
 ```
 
-> **Verification steps**:
+> **验证步骤**:
 >
-> Issue the following command on any meta node:
+> 在任何 Meta 节点上发出以下命令：
 > ```
 > influxd-ctl show
 > ```
@@ -199,9 +199,9 @@ Added meta node x at influxdb-meta-0x:8091
 > 3    influxdb-meta-03:8091
 > ```
 
-### Data node setup
+### Data 节点设置
 
-#### 0. Requirements
+#### 0. 要求
 
 The Production Installation process sets up two data nodes and each data node runs on its own server.
 
@@ -211,7 +211,7 @@ InfluxDB Cluster requires **at least two data nodes** for high availability and 
 >
 > **Note 2**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
 >
-> Suppose there are two servers: `influxdb-data-01` and `influxdb-data-02`.
+> 假设有两台服务器：`influxdb-data-01` 和 `influxdb-data-02`.
 
 **Ports**: Data nodes communicate over ports `8088`, `8089`, and `8091`.
 
@@ -219,7 +219,7 @@ InfluxDB Cluster requires **at least two data nodes** for high availability and 
 
 > **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
 
-Ensure that your servers' hostnames and IP addresses are added to your network’s DNS environment.
+确保将服务器的主机名和 IP 地址添加到网络的 DNS 环境中。
 
 > **Verification steps**:
 >
@@ -239,7 +239,7 @@ In `/etc/influxdb/influxdb.conf`:
 hostname="<influxdb-data-0x>"
 ```
 
-> **Note**: Setting `hostname` to an IP address also works well.
+> **注意**: 将 `hostname` 设置为 IP 地址也同样有效。
 
 #### 3. Start the data service
 
