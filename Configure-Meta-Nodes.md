@@ -65,7 +65,7 @@ HTTP API 绑定的默认地址。
 
 确定 Meta 节点是否使用 HTTPS 相互通信。默认情况下，HTTPS 被禁用。我们强烈建议启用 HTTPS。
 
-要启用 HTTPS，请将 `https-enabled` 设置为 `true`，指定 SSL 证书的路径 `https-certificate = " "`，并指定 SSL 私钥的路径 `https-private-key = ""`。
+要启用 HTTPS，请将 `https-enabled` 设置为 `true`，指定 SSL 证书的路径 `https-certificate = ""`，并指定 SSL 私钥的路径 `https-private-key = ""`。
 
 环境变量: `INFLUXDB_META_HTTPS_ENABLED`
 
@@ -89,7 +89,9 @@ HTTP API 绑定的默认地址。
 
 #### `https-insecure-tls = false`
 
- Meta 节点是否会跳过通过 HTTPS 相互通信的证书验证。这在使用自签名证书进行测试时很有用。
+> **注意：尚不支持**
+
+Meta 节点是否会跳过通过 HTTPS 相互通信的证书验证。这在使用自签名证书进行测试时很有用。
 
 环境变量: `INFLUXDB_META_HTTPS_INSECURE_TLS`
 
@@ -101,11 +103,15 @@ HTTP API 绑定的默认地址。
 
 #### `data-insecure-tls = false`
 
- Meta 节点是否会跳过通过 TLS 与 Data 节点通信的证书验证。这在使用自签名证书进行测试时很有用。
+> **注意：尚不支持**
+
+Meta 节点是否会跳过通过 TLS 与 Data 节点通信的证书验证。这在使用自签名证书进行测试时很有用。
 
 环境变量: `INFLUXDB_META_DATA_INSECURE_TLS`
 
 #### `gossip-frequency = "5s"`
+
+> **注意：尚不支持**
 
 节点 gossip 公告的默认频率。
 
@@ -113,17 +119,17 @@ HTTP API 绑定的默认地址。
 
 #### `announcement-expiration = "30s"`
 
-公告在被认为太久之前保留的默认时间长度。
+> **注意：尚不支持**
+
+公告在被认为过时之前保留的默认时间长度。
 
 环境变量: `INFLUXDB_META_ANNOUNCEMENT_EXPIRATION`
 
 #### `retention-autocreate = true`
 
-环境变量: `INFLUXDB_META_RETENTION_AUTOCREATE`
-
 创建数据库时自动创建默认保留策略。
 
-环境变量: `INFLUXDB_META_ELECTION_TIMEOUT`
+环境变量: `INFLUXDB_META_RETENTION_AUTOCREATE`
 
 #### `election-timeout = "1s"`
 
@@ -150,6 +156,8 @@ HTTP API 绑定的默认地址。
 环境变量: `INFLUXDB_META_COMMIT_TIMEOUT`
 
 #### `consensus-timeout = "30s"`
+
+> **注意：尚不支持**
 
 在获取最新的 Raft 快照之前等待共识超时时间。
 
@@ -183,11 +191,15 @@ Data 节点从 Meta 节点获取的租约的默认持续时间。达到租约期
 
 #### `auth-enabled = false`
 
+> **注意：尚不支持**
+
 如果为 `true`，则 HTTP 端点需要身份验证。此设置必须与 Data 节点的 `[meta] meta-auth-enabled` 配置具有相同的值。
 
 环境变量: `INFLUXDB_META_AUTH_ALLOWED`
 
 #### `ldap-allowed = false`
+
+> **注意：尚不支持**
 
 是否允许设置 LDAP。如果为 `true`，您将需要使用 `influxd ldap set-config` 并设置 `enabled=true` 以使用 LDAP 身份验证。
 
@@ -195,11 +207,15 @@ Data 节点从 Meta 节点获取的租约的默认持续时间。达到租约期
 
 #### `shared-secret = ""`
 
+> **注意：尚不支持**
+
 被公开 API 使用、用于创建自定义 JWT 身份验证的共享密钥。如果使用此设置，请将 `auth-enabled` 设置为 `true`。
 
 环境变量: `INFLUXDB_META_SHARED_SECRET`
 
 #### `internal-shared-secret = ""`
+
+> **注意：尚不支持**
 
 被内部 API 使用、用于集群内的节点间通信的 JWT 身份验证的共享密钥。将此设置为长密码短语。此值必须与 Data 节点配置文件中的 `[meta] meta-internal-shared-secret` 值相同。要使用此选项，请将 `auth-enabled` 设置为 `true`。
 
@@ -209,7 +225,7 @@ Data 节点从 Meta 节点获取的租约的默认持续时间。达到租约期
 
 #### [tls]
 
-更多信息，请查看 [Data 节点 TLS 设置](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Data-Nodes#tls-设置).
+更多信息，请查看 [Data 节点 TLS 设置](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Data-Nodes#tls-设置)。
 
 #### 推荐的“现代兼容性”密码设置
 
