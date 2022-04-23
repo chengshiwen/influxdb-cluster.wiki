@@ -35,7 +35,7 @@ Meta 节点的主机名。这必须可被集群的所有其它成员解析和访
 
 ## Meta 设置
 
-#### [meta]
+### [meta]
 
 #### `dir = "/var/lib/influxdb/meta"`
 
@@ -217,7 +217,7 @@ Data 节点从 Meta 节点获取的租约的默认持续时间。达到租约期
 
 ## TLS 设置
 
-#### [tls]
+### [tls]
 
 更多信息，请查看 [Data 节点 TLS 设置](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Data-Nodes#tls-设置)。
 
