@@ -14,8 +14,6 @@
 
 ## Meta 节点配置设置
 
-------
-
 ### 全局选项
 
 #### `reporting-disabled = false`
