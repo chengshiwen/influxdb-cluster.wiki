@@ -292,9 +292,9 @@ Added data node y at influxdb-data-0x:8088
 
 请参考
 
-- [配置 InfluxDB 集群 / Configure InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
-- [配置 InfluxDB 集群 Data 节点 / Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
-- [配置 InfluxDB 集群 Meta 节点 / Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
+- [配置 InfluxDB 集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Clusters)
+- [配置 InfluxDB 集群 Data 节点](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Data-Nodes)
+- [配置 InfluxDB 集群 Meta 节点](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Meta-Nodes)
 
 > **注**: InfluxDB Cluster 的配置项几乎和 InfluxDB Enterprise 完全一样,
 > 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`。
@@ -379,7 +379,7 @@ Meta 节点:
 
 > **注意：有限支持**，`influxd-ctl` 当前仅支持 `add-data`，`add-meta`，`remove-data`，`remove-meta`，`show`，`update-data`
 
-请参考: [管理集群 / Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/cluster-commands/)
+请参考: [管理集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters)
 
 ### 升级集群
 
