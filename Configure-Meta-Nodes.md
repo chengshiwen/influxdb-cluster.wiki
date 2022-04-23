@@ -7,16 +7,15 @@
 ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=github%20stars&logo=github)
 [![Docker pulls](https://img.shields.io/docker/pulls/chengshiwen/influxdb.svg)](https://hub.docker.com/r/chengshiwen/influxdb)
 
-## Meta 节点配置设置
+Data 节点配置设置
 
-- [Meta 节点配置设置](#meta-节点配置设置)
-  - [全局设置](#全局设置)
-  - [Meta 设置 `[meta]`](#meta-设置)
-  - [TLS 设置 `[tls]`](#tls-设置)
+- [全局设置](#全局设置)
+- [Meta 设置 `[meta]`](#meta-设置)
+- [TLS 设置 `[tls]`](#tls-设置)
 
 ------
 
-### 全局设置
+## 全局设置
 
 #### `reporting-disabled = false`
 
@@ -38,7 +37,7 @@ Meta 节点的主机名。这必须可被集群的所有其它成员解析和访
 
 ------
 
-### Meta 设置
+## Meta 设置
 
 #### [meta]
 
@@ -222,7 +221,7 @@ Data 节点从 Meta 节点获取的租约的默认持续时间。达到租约期
 
 ------
 
-### TLS 设置
+## TLS 设置
 
 #### [tls]
 
