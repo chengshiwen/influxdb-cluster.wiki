@@ -34,7 +34,7 @@ InfluxDB Cluster 易于维护，可以与上游 [InfluxDB 1.x](https://github.co
 ## 特性
 
 - 内置 [HTTP API](https://docs.influxdata.com/influxdb/latest/guides/writing_data/)，无需编写任何服务器端代码即可启动和运行。
-- 数据可以被记录 tag，允许非常灵活的查询。
+- 数据可以被标记 tag，允许非常灵活的查询。
 - 类似 SQL 的查询语言。
 - 集群支持开箱即用，因此处理数据可以水平扩展以。**集群目前处于生产就绪状态**。
 - 易于安装和管理，数据写入查询速度快。
