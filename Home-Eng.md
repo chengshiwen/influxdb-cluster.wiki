@@ -328,8 +328,6 @@ gossip-frequency
   batch-size
   max-writes-pending
 [anti-entropy]
-  enabled
-  check-interval
   max-fetch
   max-sync
   auto-repair-missing
