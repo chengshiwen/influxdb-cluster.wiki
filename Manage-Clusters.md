@@ -11,7 +11,7 @@ InfluxDB Cluster 包括两个用于与集群交互和管理的实用工具
 
 - [语法](#语法)
 - [全局选项](#全局选项)
-  - [`-bind`](#--bind--)
+  - [`-bind`](#--bind-hostnameport-)
   - [`-bind-tls`](#--bind-tls-)
   - [`-k`](#--k-)
 - [命令](#命令)
@@ -46,7 +46,7 @@ influxd-ctl [ global-options ] <command> [ arguments ]
 
 ### 示例
 
-以下示例使用 `influxd-ctl` 工具的 show 命令：
+以下示例使用 `influxd-ctl` 工具的 `show` 命令：
 
 #### 绑定到远程 Meta 节点
 
