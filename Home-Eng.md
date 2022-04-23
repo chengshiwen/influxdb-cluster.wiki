@@ -381,10 +381,6 @@ Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com
 
 Please refer to: [Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/cluster-commands/)
 
-### Upgrade
-
-Please refer to: [Upgrade InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/upgrading/)
-
 ### Use Anti-entropy service
 
 > **Note: Not yet supported**

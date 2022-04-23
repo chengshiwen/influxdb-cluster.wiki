@@ -381,10 +381,6 @@ Meta 节点:
 
 请参考: [管理集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters)
 
-### 升级集群
-
-请参考: [升级集群 / Upgrade InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/upgrading/)
-
 ### 使用反熵（Anti-entropy）服务
 
 > **注意：尚不支持**
