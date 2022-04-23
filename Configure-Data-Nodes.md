@@ -28,8 +28,6 @@ Data 节点配置设置
 - [Continuous queries 设置 `[continuous-queries]`)](#continuous-queries-设置)
 - [TLS 设置 `[tls]`](#tls-设置)
 
-------
-
 ## 全局设置
 
 #### `reporting-disabled = false`
@@ -55,8 +53,6 @@ Data 节点的主机名。这必须可被集群的所有其它成员解析和访
 将此节点的内部状态更新至集群的频率。
 
 环境变量: `INFLUXDB_GOSSIP_FREQUENCY`
-
-------
 
 ## Meta 设置
 
@@ -109,8 +105,6 @@ Automatically creates a default [retention policy](https://docs.influxdata.com/i
 Whether log messages are printed for the meta service.
 
 环境变量: `INFLUXDB_META_LOGGING_ENABLED`
-
-------
 
 ## Data 设置
 
@@ -240,8 +234,6 @@ The size of the internal cache used in the TSI index to store previously calcula
 
 环境变量: `INFLUXDB_DATA_SERIES_ID_SET_CACHE_SIZE`
 
-------
-
 ## Coordinator 设置
 
 ### `[coordinator]`
@@ -362,8 +354,6 @@ A value of `0` will make the maximum number of buckets unlimited.
 
 环境变量: `INFLUXDB_CLUSTER_MAX_SELECT_BUCKETS`
 
-------
-
 ## Hinted Handoff 设置
 
 ### `[hinted-handoff]`
@@ -442,8 +432,6 @@ The interval at which InfluxDB checks to purge data that are above `max-age`.
 
 环境变量: `INFLUXDB_HINTED_HANDOFF_PURGE_INTERVAL`
 
-------
-
 ## Anti-Entropy 设置
 
 For information about the Anti-Entropy service, see [Anti-entropy service in InfluxDB Enterprise
@@ -484,8 +472,6 @@ Enables missing shards to automatically be repaired.
 
 环境变量: `INFLUXDB_ANTI_ENTROPY_AUTO_REPAIR_MISSING`
 
-------
-
 ## Retention 设置
 
 ### `[retention]`
@@ -503,8 +489,6 @@ Enables retention policy enforcement. Default value is `true`.
 The interval of time when retention policy enforcement checks run.
 
 环境变量: `INFLUXDB_RETENTION_CHECK_INTERVAL`
-
-------
 
 ## Shard precreation 设置
 
@@ -529,8 +513,6 @@ The interval of time when the check to precreate new shards runs.
 The default period ahead of the end time of a shard group that its successor group is created.
 
 环境变量: `INFLUXDB_SHARD_PRECREATION_ADVANCE_PERIOD`
-
-------
 
 ## Monitor 设置
 
@@ -566,8 +548,6 @@ The interval at which to record statistics.
 The time interval to poll other data nodes' stats when aggregating cluster stats.
 
 环境变量: `INFLUXDB_MONITOR_REMOTE_COLLECT_INTERVAL`
-
-------
 
 ## HTTP 设置
 
@@ -736,8 +716,6 @@ The maximum number of writes queued for processing. The default value of `0` dis
 
 The maximum duration for a write to wait in the queue to be processed. Setting this to `0` or setting `max-concurrent-write-limit` to `0` disables the limit.
 
-------
-
 ## Logging 设置
 
 ### `[logging]`
@@ -759,8 +737,6 @@ Determines which level of logs will be emitted.
 Suppresses the logo output that is printed when the program is started.
 
 环境变量: `INFLUXDB_LOGGING_SUPPRESS_LOGO`
-
-------
 
 ## Subscriber 设置
 
@@ -803,8 +779,6 @@ The number of writer Goroutines processing the write channel.
 The number of in-flight writes buffered in the write channel.
 
 环境变量: `INFLUXDB_SUBSCRIBER_WRITE_BUFFER_SIZE`
-
-------
 
 ## Graphite 设置
 
@@ -867,8 +841,6 @@ It can also have optional extra tags following the template.
 Multiple tags should be separated by commas and no spaces similar to the line protocol format.
 There can be only one default template.
 
-------
-
 ## CollectD 设置
 
 The `[[collectd]]` settings control the listener for `collectd` data. For more information, see [CollectD protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/collectd/).
@@ -909,8 +881,6 @@ Flush at least this often even if we haven’t hit buffer limit.
 
 UDP Read buffer size, 0 means OS default. UDP listener will fail if set above OS max.
 
-------
-
 ## OpenTSDB 设置
 
 Controls the listener for OpenTSDB data. For more information, see [OpenTSDB protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/opentsdb/).
@@ -947,8 +917,6 @@ The number of batches that may be pending in memory.
 
 Flush at least this often even if we haven’t hit buffer limit.
 
-------
-
 ## UDP 设置
 
 The `[[udp]]` settings control the listeners for InfluxDB line protocol data using UDP. For more information, see [UDP protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/udp/).
@@ -984,8 +952,6 @@ Will flush at least this often even if we haven’t hit buffer limit.
 
 UDP Read buffer size, 0 means OS default. UDP listener will fail if set above OS max.
 
-------
-
 ## Continuous queries 设置
 
 ### `[continuous_queries]`
@@ -1015,8 +981,6 @@ Write continuous query execution statistics to the default monitor store.
 The interval for how often continuous queries will be checked whether they need to run.
 
 环境变量: `INFLUXDB_CONTINUOUS_QUERIES_RUN_INTERVAL`
-
-------
 
 ## TLS 设置
 

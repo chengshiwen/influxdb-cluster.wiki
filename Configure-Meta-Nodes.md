@@ -13,8 +13,6 @@ Data 节点配置设置
 - [Meta 设置 `[meta]`](#meta-设置)
 - [TLS 设置 `[tls]`](#tls-设置)
 
-------
-
 ## 全局设置
 
 #### `reporting-disabled = false`
@@ -34,8 +32,6 @@ Data 节点配置设置
 Meta 节点的主机名。这必须可被集群的所有其它成员解析和访问。
 
 环境变量: `INFLUXDB_HOSTNAME`
-
-------
 
 ## Meta 设置
 
@@ -218,8 +214,6 @@ Data 节点从 Meta 节点获取的租约的默认持续时间。达到租约期
 被内部 API 使用、用于集群内的节点间通信的 JWT 身份验证的共享密钥。将此设置为长密码短语。此值必须与 Data 节点配置文件中的 `[meta] meta-internal-shared-secret` 值相同。要使用此选项，请将 `auth-enabled` 设置为 `true`。
 
 环境变量: `INFLUXDB_META_INTERNAL_SHARED_SECRET`
-
-------
 
 ## TLS 设置
 
