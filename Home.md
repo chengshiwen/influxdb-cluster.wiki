@@ -21,7 +21,7 @@
 
 ## 架构
 
-InfluxDB Cluster 安装由两组独立的进程组成：data 节点和 meta 节点。集群内的通信如下所示：
+InfluxDB Cluster 安装由两组独立的进程组成：Data 节点和 Meta 节点。集群内的通信如下所示：
 
 ![architecture.png](https://iili.io/Vw1XTB.png)
 
@@ -101,14 +101,11 @@ curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=my
 
 ## 安装
 
-我们建议使用 [预构建版本](https://github.com/chengshiwen/influxdb-cluster/releases) 的一个来安装 InfluxDB Cluster。
+我们建议使用 [预构建版本](https://github.com/chengshiwen/influxdb-cluster/releases) 中的一个来安装 InfluxDB Cluster。
 
 完成以下步骤以在您自己的环境中安装 InfluxDB 集群：
 
-1. [安装 InfluxDB 集群 Meta 节点 / Install InfluxDB Cluster meta nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/meta_node_installation/)
-2. [安装 InfluxDB 集群 Data 节点 / Install InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/data_node_installation/)
-
-> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同。
+> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同，可以参考 [安装 InfluxDB Enterprise 集群 / Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/)。
 
 ### Meta 节点设置
 
@@ -205,7 +202,7 @@ Added meta node x at influxdb-meta-0x:8091
 
 生产环境安装过程设置两个 Data 节点，每个 Data 节点在自己的服务器上运行。
 
-InfluxDB Cluster 需要**至少两个 Data 节点**才能实现高可用性和冗余。
+InfluxDB Cluster 需要 **至少两个 Data 节点** 才能实现高可用性和冗余。
 
 > **注 1**：没有要求每个 Data 节点都运行在自己的服务器上。但是，最佳实践是将每个 Data 节点部署在专用服务器上。
 >
@@ -299,12 +296,12 @@ Added data node y at influxdb-data-0x:8088
 - [配置 InfluxDB 集群 Data 节点 / Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
 - [配置 InfluxDB 集群 Meta 节点 / Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
 
-> **Note**: InfluxDB Cluster 的配置项几乎和 InfluxDB Enterprise 完全一样,
-> 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`.
+> **注**: InfluxDB Cluster 的配置项几乎和 InfluxDB Enterprise 完全一样,
+> 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`。
 
 ### 尚未支持的配置项
 
-相比于 InfluxDB Enterprise，下列配置项目前尚未支持，未来将逐渐得到支持.
+相比于 InfluxDB Enterprise，下列配置项目前尚未支持，未来将逐渐得到支持。
 
 Data 节点:
 ```
