@@ -153,7 +153,7 @@ InfluxDB Cluster 需要 **至少三个 Meta 节点** 和 **奇数个 Meta 节点
 hostname="<influxdb-meta-0x>"
 ```
 
-> **注意**: 将 `hostname` 设置为 IP 地址也同样有效。
+> **注意**: 将 `hostname` 设置为 IP 地址也同样可行。
 
 #### 3. 启动 Meta 服务
 
@@ -165,7 +165,7 @@ hostname="<influxdb-meta-0x>"
 
 #### 4. 将 Meta 节点加入集群
 
-在一个 Meta 节点上，加入所有 Meta 节点，包括它自己。在我们的示例中，从 `influxdb-meta-01` 运行：
+在一个且仅一个 Meta 节点上，加入所有 Meta 节点，包括它自己。在我们的示例中，从 `influxdb-meta-01` 运行：
 
 ```
 influxd-ctl add-meta influxdb-meta-01:8091
@@ -185,7 +185,7 @@ Added meta node x at influxdb-meta-0x:8091
 > ```
 > influxd-ctl show
 > ```
-> The expected output is:
+> 预期的输出是：
 > ```
 > Data Nodes
 > ==========
@@ -203,77 +203,77 @@ Added meta node x at influxdb-meta-0x:8091
 
 #### 0. 要求
 
-The Production Installation process sets up two data nodes and each data node runs on its own server.
+生产环境安装过程设置两个 Data 节点，每个 Data 节点在自己的服务器上运行。
 
-InfluxDB Cluster requires **at least two data nodes** for high availability and redundancy.
+InfluxDB Cluster 需要**至少两个 Data 节点**才能实现高可用性和冗余。
 
-> **Note 1**: that there is no requirement for each data node to run on its own server. However, best practices are to deploy each data node on a dedicated server.
+> **注 1**：没有要求每个 Data 节点都运行在自己的服务器上。但是，最佳实践是将每个 Data 节点部署在专用服务器上。
 >
-> **Note 2**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
+> **注 2**：InfluxDB Cluster 不能用作负载均衡器。您需要配置自己的负载均衡器以将客户端流量发送到端口 `8086`（[HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/) 的默认端口）。
 >
-> 假设有两台服务器：`influxdb-data-01` 和 `influxdb-data-02`.
+> 假设有两台服务器：`influxdb-data-01` 和 `influxdb-data-02`。
 
-**Ports**: Data nodes communicate over ports `8088`, `8089`, and `8091`.
+**端口**: Data 节点通过端口 `8088`、`8089` 和 `8091` 进行通信。
 
-#### 1. Add appropriate DNS entries for each of your servers
+#### 1. 为每个服务器添加适当的 DNS 条目
 
-> **Note**: If you only want to use the IP address instead of the hostname, skip the current step and go to step 2.
+> **注**: 如果您只想使用 IP 地址而不是主机名，请跳过当前步骤并转到步骤 2。
 
 确保将服务器的主机名和 IP 地址添加到网络的 DNS 环境中。
 
-> **Verification steps**:
+> **验证步骤**:
 >
-> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> 在继续安装之前，请在每台服务器上验证其他服务器是否可解析。下面是一组使用 `ping` 的 shell 命令示例：
 > ```
 > ping -qc 1 influxdb-data-01
 > ping -qc 1 influxdb-data-02
 > ```
 
-#### 2. Edit the configuration file
+#### 2. 编辑配置文件
 
-In `/etc/influxdb/influxdb.conf`:
+在 `/etc/influxdb/influxdb.conf`:
 
-* Uncomment `hostname` and set to the full hostname of the data node.
+* 取消注释 `hostname` 并设置为 Data 节点的完整主机名。
 
 ```
 hostname="<influxdb-data-0x>"
 ```
 
-> **注意**: 将 `hostname` 设置为 IP 地址也同样有效。
+> **注意**: 将 `hostname` 设置为 IP 地址也同样可行。
 
-#### 3. Start the data service
+#### 3. 启动 Data 服务
 
-Start the data service on server `influxdb-data-01` and `influxdb-data-02` respectively
+分别在服务器 `influxdb-data-01` 和 `influxdb-data-02` 上启动 Data 服务
 
 ```
 /usr/bin/influxd -config /etc/influxdb/influxdb.conf
 ```
 
-#### 4. Join the data nodes to the cluster
+#### 4. 将 Data 节点加入集群
 
-> You should join your data nodes to the cluster only when you are adding a brand new node, either during the initial creation of your cluster or when growing the number of data nodes.
-> If you are replacing an existing data node with `influxd-ctl update-data`, skip the rest of this guide.
+> 只有在添加全新节点时才应将 Data 节点加入集群，无论是在集群的初始创建期间还是在增加 Data 节点数量时。
+> 如果您要使用 `influxd-ctl update-data` 替换现有 Data 节点，请跳过本指南的其余部分。
 
-Run the `add-data` command once and only once for each data node you are joining to the cluster:
+对要加入集群的每个 Data 节点运行一次且仅一次的 `add-data` 命令：
 
 ```
 influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
 
-The expected output is:
+预期的输出是：
 
 ```
 Added data node y at influxdb-data-0x:8088
 ```
 
-> **Verification steps**:
+> **验证步骤**:
 >
-> Issue the following command on any meta node:
+> 在任何 Meta 节点上发出以下命令：
 > ```
 > influxd-ctl show
 > ```
-> The expected output is:
+> 预期的输出是：
 > ```
 > Data Nodes
 > ==========
