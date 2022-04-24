@@ -19,6 +19,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Docker Quickstart](#docker-quickstart)
   - [Installation](#installation)
   - [Configuration](#configuration)
+  - [HTTP Endpoint](#http-endpoint)
   - [Administration Guides](#administration-guides)
   - [Related Projects](#related-projects)
   - [Community & Communication](#community--communication)
@@ -101,10 +102,10 @@ curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATA
 curl -XPOST "http://influxdb-data-01:8086/write?db=mydb" \
 -d 'cpu,host=server01,region=uswest load=42 1434055562000000000'
 
-curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=all" \
 -d 'cpu,host=server02,region=uswest load=78 1434055562000000000'
 
-curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 -d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
 ```
 
@@ -267,6 +268,8 @@ Start the data service on server `influxdb-data-01` and `influxdb-data-02` respe
 /usr/bin/influxd -config /etc/influxdb/influxdb.conf
 ```
 
+> **Note**: It is normal for `Failed to create storage`, `failed to store statistics` or `meta service unavailable` logs to appear before the data node is not joined to the cluster.
+
 #### 4. Join the data nodes to the cluster
 
 > You should join your data nodes to the cluster only when you are adding a brand new node, either during the initial creation of your cluster or when growing the number of data nodes.
@@ -367,6 +370,18 @@ Meta node:
   shared-secret
   internal-shared-secret
 ```
+
+## HTTP Endpoint
+
+### Data Node HTTP Endpoint
+
+#### /query HTTP endpoint
+
+Please refer to: [/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#query-http-endpoint)
+
+#### /write HTTP endpoint
+
+Please refer to: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#write-http-endpoint)
 
 ## Administration Guides
 

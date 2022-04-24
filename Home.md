@@ -19,6 +19,7 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [Docker 快速开始](#docker-快速开始)
   - [安装](#安装)
   - [配置](#配置)
+  - [HTTP 接口](#http-接口)
   - [管理指南](#管理指南)
   - [相关项目](#相关项目)
   - [社区 & 交流](#社区--交流)
@@ -101,10 +102,10 @@ curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATA
 curl -XPOST "http://influxdb-data-01:8086/write?db=mydb" \
 -d 'cpu,host=server01,region=uswest load=42 1434055562000000000'
 
-curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=all" \
 -d 'cpu,host=server02,region=uswest load=78 1434055562000000000'
 
-curl -XPOST "http://influxdb-data-02:8086/write?db=mydb" \
+curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 -d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
 ```
 
@@ -267,6 +268,8 @@ hostname="<influxdb-data-0x>"
 /usr/bin/influxd -config /etc/influxdb/influxdb.conf
 ```
 
+> **注**: Data 节点在未被加入集群之前，出现 `Failed to create storage`，`failed to store statistics` 或 `meta service unavailable` 日志是正常情况。
+
 #### 4. 将 Data 节点加入集群
 
 > 只有在添加全新节点时才应将 Data 节点加入集群，无论是在集群的初始创建期间还是在增加 Data 节点数量时。
@@ -367,6 +370,18 @@ Meta 节点:
   shared-secret
   internal-shared-secret
 ```
+
+## HTTP 接口
+
+### Data 节点 HTTP 接口
+
+#### /query HTTP 接口
+
+请参考: [/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#query-http-endpoint)
+
+#### /write HTTP 接口
+
+请参考: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#write-http-endpoint)
 
 ## 管理指南
 
