@@ -109,6 +109,16 @@ curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 -d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
 ```
 
+> **Note**: `consistency=[any,one,quorum,all]` sets the write consistency for the point. `consistency` is `one` if you do not specify consistency. See the [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency) for detailed descriptions of each consistency option.
+>
+> `any`: return success to the client as soon as any node has responded with a write success, or the receiving node has written the data to its hinted handoff queue.
+>
+> `one`: return success to the client as soon as any node has responded with a write success, but not if the write is only in hinted handoff.
+>
+> `quorum`: return success when a majority of nodes (more than half of replication factor) return success. This option is only useful if the replication factor is greater than 2, otherwise it is equivalent to `all`.
+>
+> `all`: return success only when all nodes return success.
+
 ### Query for the data
 ```
 curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \

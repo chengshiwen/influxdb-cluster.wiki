@@ -109,6 +109,16 @@ curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 -d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
 ```
 
+> **注**: `consistency=[any,one,quorum,all]` 设置点的写一致性。如果没有指定，`consistency` 默认为 `one`。有关每个一致性选项的详细说明，请参阅 [写一致性 / Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency)。
+>
+> `any`: 一旦任何节点写入成功，或者接收节点已将数据写入其 hinted handoff 队列，就立即向客户端返回成功。
+>
+> `one`: 一旦任何节点写入成功，则立即向客户端返回成功，如果只是写入到 hinted handoff 队列中则不会返回。
+>
+> `quorum`: 当大多数节点（大于副本因子半数）返回成功时返回成功。此选项仅在副本因子大于 2 时才有用，否则等效于 `all`。
+>
+> `all`: 仅当所有节点都返回成功时才返回成功。
+
 ### 查询数据
 ```
 curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
