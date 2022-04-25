@@ -258,7 +258,7 @@ For information on InfluxDB `_internal` measurement statistics related to cluste
 
 The duration for which the meta node waits for a connection to a remote data node before the meta node attempts to connect to a different remote data node. This setting applies to queries only.
 
-环境变量: `INFLUXDB_CLUSTER_DIAL_TIMEOUT`
+环境变量: `INFLUXDB_COORDINATOR_DIAL_TIMEOUT`
 
 #### `pool-max-idle-time = "60s"`
 
@@ -266,7 +266,7 @@ The duration for which the meta node waits for a connection to a remote data nod
 
 The maximum time that a TCP connection to another data node remains idle in the connection pool. When the connection is idle longer than the specified duration, the inactive connection is reaped — retired or recycled — so that the connection pool is not filled with inactive connections. Reaping idle connections minimizes inactive connections, decreases system load, and prevents system failure.
 
-环境变量: `INFLUXDB_CLUSTER_POOL_MAX_IDLE_TIME`
+环境变量: `INFLUXDB_COORDINATOR_POOL_MAX_IDLE_TIME`
 
 #### `pool-max-idle-streams = 100`
 
@@ -274,7 +274,7 @@ The maximum time that a TCP connection to another data node remains idle in the 
 
 The maximum number of idle RPC stream connections to retain in an idle pool between two nodes. When a new RPC request is issued, a connection is temporarily pulled from the idle pool, used, and then returned. If an idle pool is full and a stream connection is no longer required, the system closes the stream connection and resources become available. The number of active streams can exceed the maximum number of idle pool connections, but are not returned to the idle pool when released. Creating streams are relatively inexpensive operations to perform, so it is unlikely that changing this value will measurably improve performance between two nodes.
 
-环境变量: `INFLUXDB_CLUSTER_POOL_MAX_IDLE_STREAMS`
+环境变量: `INFLUXDB_COORDINATOR_POOL_MAX_IDLE_STREAMS`
 
 #### `allow-out-of-order-writes = false`
 
@@ -290,7 +290,7 @@ For example, if you have two points with the same measurement (`cpu`), field key
 
 Point 1 (`cpu v=1.0 1234`) arrives at `node1`, attempts to replicate on `node2`, and finds `node2` is down, so point 1 goes to the local HH queue. Now, `node2` comes back online and point 2 `cpu v=20. 1234` arrives at `node1`, overwrites point 1, and is written to `node2` (bypassing the HH queue). Because the point 2 arrives at `node2` before point 1, point 2 is stored before point 1.
 
-环境变量: `INFLUXDB_CLUSTER_ALLOW_OUT_OF_ORDER`
+环境变量: `INFLUXDB_COORDINATOR_ALLOW_OUT_OF_ORDER`
 
 #### `shard-reader-timeout = "0"`
 
@@ -298,7 +298,7 @@ Point 1 (`cpu v=1.0 1234`) arrives at `node1`, attempts to replicate on `node2`,
 
 The default timeout set on shard readers. The time in which a query connection must return its response after which the system returns an error.
 
-环境变量: `INFLUXDB_CLUSTER_SHARD_READER_TIMEOUT`
+环境变量: `INFLUXDB_COORDINATOR_SHARD_READER_TIMEOUT`
 
 #### `https-enabled = false`
 
@@ -330,13 +330,13 @@ Whether data nodes will skip certificate validation communicating with each othe
 
 Enables cluster trace logging. Set to `true` to enable logging of cluster communications. Enable this setting to verify connectivity issues between data nodes.
 
-环境变量: `INFLUXDB_CLUSTER_CLUSTER_TRACING`
+环境变量: `INFLUXDB_COORDINATOR_CLUSTER_TRACING`
 
 #### `write-timeout = "10s"`
 
 The duration a write request waits until a “timeout” error is returned to the caller. The default value is 10 seconds.
 
-环境变量: `INFLUXDB_CLUSTER_WRITE_TIMEOUT`
+环境变量: `INFLUXDB_COORDINATOR_WRITE_TIMEOUT`
 
 #### `max-concurrent-queries = 0`
 
@@ -344,13 +344,13 @@ The maximum number of concurrent queries allowed to be executing at one time.
 If a query is executed and exceeds this limit, an error is returned to the caller.
 This limit can be disabled by setting it to `0`.
 
-环境变量: `INFLUXDB_CLUSTER_MAX_CONCURRENT_QUERIES`
+环境变量: `INFLUXDB_COORDINATOR_MAX_CONCURRENT_QUERIES`
 
 #### `query-timeout = "0s"`
 
 The maximum time a query is allowed to execute before being killed by the system. This limit can help prevent run away queries. Setting the value to `0` disables the limit.
 
-环境变量: `INFLUXDB_CLUSTER_QUERY_TIMEOUT`
+环境变量: `INFLUXDB_COORDINATOR_QUERY_TIMEOUT`
 
 #### `log-queries-after = "0s"`
 
@@ -358,27 +358,27 @@ The time threshold when a query will be logged as a slow query.
 This limit can be set to help discover slow or resource intensive queries.
 Setting the value to `0` disables the slow query logging.
 
-环境变量: `INFLUXDB_CLUSTER_LOG_QUERIES_AFTER`
+环境变量: `INFLUXDB_COORDINATOR_LOG_QUERIES_AFTER`
 
 #### `max-select-point = 0`
 
 The maximum number of points a SELECT statement can process.
 A value of `0` will make the maximum point count unlimited.
 
-环境变量: `INFLUXDB_CLUSTER_MAX_SELECT_POINT`
+环境变量: `INFLUXDB_COORDINATOR_MAX_SELECT_POINT`
 
 #### `max-select-series = 0`
 
 The maximum number of series a SELECT can run. A value of `0` will make the maximum series count unlimited.
 
-环境变量: `INFLUXDB_CLUSTER_MAX_SELECT_SERIES`
+环境变量: `INFLUXDB_COORDINATOR_MAX_SELECT_SERIES`
 
 #### `max-select-buckets = 0`
 
 The maximum number of group by time buckets a SELECT can create.
 A value of `0` will make the maximum number of buckets unlimited.
 
-环境变量: `INFLUXDB_CLUSTER_MAX_SELECT_BUCKETS`
+环境变量: `INFLUXDB_COORDINATOR_MAX_SELECT_BUCKETS`
 
 ## Hinted Handoff 设置
 
