@@ -106,6 +106,8 @@ The shared secret used by the internal API for JWT authentication between Influx
 
 Automatically creates a default [retention policy](https://docs.influxdata.com/influxdb/v1.8/concepts/glossary/#retention-policy-rp) (RP) when the system creates a database. The default RP (`autogen`) has an infinite duration, a shard group duration of seven days, and a replication factor set to the number of data nodes in the cluster. The system targets the `autogen` RP when a write or query does not specify an RP. Set this option to `false` to prevent the system from creating the `autogen` RP when the system creates a database.
 
+> **注意**: 此设置已无实际作用，它将在未来的版本中删除。要禁用保留策略自动创建，请在 Meta 节点配置文件中设置 [`retention-autocreate`](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Meta-Nodes#retention-autocreate--true) 为 `false`。
+
 环境变量: `INFLUXDB_META_RETENTION_AUTOCREATE`
 
 #### `logging-enabled = true`
