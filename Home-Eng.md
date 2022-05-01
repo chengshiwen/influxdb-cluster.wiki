@@ -78,7 +78,7 @@ Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1.8
 
 ### Start cluster by docker compose
 
-Download [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml):
+Download [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml) and start by `docker-compose`:
 
 ```
 docker-compose up -d
@@ -89,6 +89,12 @@ influxd-ctl add-meta influxdb-meta-03:8091
 influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 influxd-ctl show
+```
+
+Stop and remove them when they are no longer in use:
+
+```
+docker-compose down -v
 ```
 
 ### Create your first database
