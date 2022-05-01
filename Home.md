@@ -78,7 +78,7 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 
 ### 使用 docker compose 启动集群
 
-下载 [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml)，并通过 `docker-compose` 启动：
+下载 [docker-compose.yml](https://github.com/chengshiwen/influxdb-cluster/tree/master/docker/quick/docker-compose.yml)，然后通过 `docker-compose` 启动 3 个 Meta 节点和 2 个 Data 节点：
 
 ```
 docker-compose up -d
