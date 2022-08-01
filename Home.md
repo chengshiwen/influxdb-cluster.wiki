@@ -188,7 +188,7 @@ InfluxDB Cluster 需要 **至少三个 Meta 节点** 和 **奇数个 Meta 节点
 hostname="influxdb-meta-0x"
 ```
 
-> **注意**: 将 `hostname` 设置为 IP 地址也同样可行。
+> **注意**: 如果您只想使用 IP 地址而不是主机名，必须将 `hostname` 设置为 IP 地址。
 
 #### 3. 启动 Meta 服务
 
@@ -274,7 +274,7 @@ InfluxDB Cluster 需要 **至少两个 Data 节点** 才能实现高可用性和
 hostname="influxdb-data-0x"
 ```
 
-> **注意**: 将 `hostname` 设置为 IP 地址也同样可行。
+> **注意**: 如果您只想使用 IP 地址而不是主机名，必须将 `hostname` 设置为 IP 地址。
 
 #### 3. 启动 Data 服务
 

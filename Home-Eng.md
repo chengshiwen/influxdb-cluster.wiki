@@ -188,7 +188,7 @@ In `/etc/influxdb/influxdb-meta.conf`:
 hostname="influxdb-meta-0x"
 ```
 
-> **Note**: Setting `hostname` to an IP address also works well.
+> **Note**: If you only want to use the IP address instead of the hostname, you must set `hostname` to an IP address.
 
 #### 3. Start the meta services
 
@@ -274,7 +274,7 @@ In `/etc/influxdb/influxdb.conf`:
 hostname="influxdb-data-0x"
 ```
 
-> **Note**: Setting `hostname` to an IP address also works well.
+> **Note**: If you only want to use the IP address instead of the hostname, you must set `hostname` to an IP address.
 
 #### 3. Start the data service
 
