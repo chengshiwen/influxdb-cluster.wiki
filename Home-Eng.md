@@ -185,7 +185,7 @@ In `/etc/influxdb/influxdb-meta.conf`:
 * Uncomment `hostname` and set to the full hostname of the meta node.
 
 ```
-hostname="<influxdb-meta-0x>"
+hostname="influxdb-meta-0x"
 ```
 
 > **Note**: Setting `hostname` to an IP address also works well.
@@ -271,7 +271,7 @@ In `/etc/influxdb/influxdb.conf`:
 * Uncomment `hostname` and set to the full hostname of the data node.
 
 ```
-hostname="<influxdb-data-0x>"
+hostname="influxdb-data-0x"
 ```
 
 > **Note**: Setting `hostname` to an IP address also works well.
@@ -455,7 +455,7 @@ Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/
 
 | Project                                                                         | Stars                                                                                        | Description                                               | Comments                                                                                                                                                                                                                                         |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [chengshiwen/influxdb-cluster](https://github.com/chengshiwen/influxdb-cluster) | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=) | InfluxDB Cluster for replacing InfluxDB Enterprise        | Almost identical to InfluxDB Enterprise, high quality and lean code without bugs, easy to maintain and keep up with the InfluxDB upstream, **ready for production**                                                                              |
+| [chengshiwen/influxdb-cluster](https://github.com/chengshiwen/influxdb-cluster) | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=) | Open Source Alternative to InfluxDB Enterprise            | Almost identical to InfluxDB Enterprise, high quality and lean code without bugs, easy to maintain and keep up with the InfluxDB upstream, **ready for production**                                                                              |
 | [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg?label=)            | Open-Source replacement for InfluxDB Enterprise           | Low quality and complex code with many bugs (See **Note 1**) based on Influxdb 1.7.4, only **30%** of InfluxDB Cluster features are implemented, hard to maintain and unable to keep up with the InfluxDB upstream, **not ready for production** |
 | [influxdata/influxdb-relay](https://github.com/influxdata/influxdb-relay)       | ![GitHub stars](https://img.shields.io/github/stars/influxdata/influxdb-relay.svg?label=)    | Service to replicate InfluxDB data for high availability  | Officially produced, but not maintained for a long time, many features are missing, like data sharding is not supported (See **Note 2**)                                                                                                         |
 | [shell909090/influx-proxy](https://github.com/shell909090/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/shell909090/influx-proxy.svg?label=)     | High availability proxy layer to InfluxDB by InfluxData   | Ele.me produced, inspired by influxdb-relay, but not maintained for a long time, some features are missing (See **Note 2**)                                                                                                                      |

@@ -185,7 +185,7 @@ InfluxDB Cluster 需要 **至少三个 Meta 节点** 和 **奇数个 Meta 节点
 * 取消注释 `hostname` 并设置为 Meta 节点的完整主机名。
 
 ```
-hostname="<influxdb-meta-0x>"
+hostname="influxdb-meta-0x"
 ```
 
 > **注意**: 将 `hostname` 设置为 IP 地址也同样可行。
@@ -271,7 +271,7 @@ InfluxDB Cluster 需要 **至少两个 Data 节点** 才能实现高可用性和
 * 取消注释 `hostname` 并设置为 Data 节点的完整主机名。
 
 ```
-hostname="<influxdb-data-0x>"
+hostname="influxdb-data-0x"
 ```
 
 > **注意**: 将 `hostname` 设置为 IP 地址也同样可行。
@@ -455,7 +455,7 @@ Meta 节点:
 
 | 项目                                                                             | Stars                                                                                        | 描述                                                      | 评价                                                                                                                                                    |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [chengshiwen/influxdb-cluster](https://github.com/chengshiwen/influxdb-cluster) | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=) | InfluxDB Cluster for replacing InfluxDB Enterprise        | 几乎与 InfluxDB Enterprise 一模一样，高质量且精简的代码、没有 bugs，易于维护并保持与 InfluxDB 上游代码同步升级，**生产环境已就绪**                                  |
+| [chengshiwen/influxdb-cluster](https://github.com/chengshiwen/influxdb-cluster) | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influxdb-cluster.svg?label=) | Open Source Alternative to InfluxDB Enterprise            | 几乎与 InfluxDB Enterprise 一模一样，高质量且精简的代码、没有 bugs，易于维护并保持与 InfluxDB 上游代码同步升级，**生产环境已就绪**                                  |
 | [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg?label=)            | Open-Source replacement for InfluxDB Enterprise           | 低质量且复杂的代码（见**注 1**），基于 Influxdb 1.7.4，只实现了 InfluxDB Cluster 特性的 **30%**，难以维护，无法保持与 InfluxDB 上游代码同步升级，**生产环境尚未就绪** |
 | [influxdata/influxdb-relay](https://github.com/influxdata/influxdb-relay)       | ![GitHub stars](https://img.shields.io/github/stars/influxdata/influxdb-relay.svg?label=)    | Service to replicate InfluxDB data for high availability  | 官方出品，已长期不维护，缺少很多功能，例如不支持数据分片（见**注 2**）                                                                                          |
 | [shell909090/influx-proxy](https://github.com/shell909090/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/shell909090/influx-proxy.svg?label=)     | High availability proxy layer to InfluxDB by InfluxData   | 饿了么出品，受 influxdb-relay 启发，已长期不维护，缺少一些功能（见**注 2**）                                                                                   |
