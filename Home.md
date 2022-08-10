@@ -137,6 +137,18 @@ curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=my
 --data-urlencode "q=SELECT mean(load) FROM cpu WHERE region='uswest'"
 ```
 
+## Kubernetes & Helm Chart
+
+访问：https://github.com/influxtsdb/helm-charts/tree/master/charts/influxdb-cluster
+
+下载 InfluxDB Cluster Helm chart，执行：
+
+```
+helm install influxdb-cluster ./influxdb-cluster
+```
+
+将会启动 1 个名为 influxdb-cluster 的 release。
+
 ## 安装
 
 我们建议使用 [预构建版本](https://github.com/chengshiwen/influxdb-cluster/releases) 中的一个来安装 InfluxDB Cluster。
