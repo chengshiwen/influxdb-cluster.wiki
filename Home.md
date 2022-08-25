@@ -17,6 +17,7 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [架构](#架构)
   - [概念](#概念)
   - [Docker 快速开始](#docker-快速开始)
+  - [Kubernetes & Helm Chart](#kubernetes--helm-chart)
   - [安装](#安装)
   - [配置](#配置)
   - [HTTP 接口](#http-接口)

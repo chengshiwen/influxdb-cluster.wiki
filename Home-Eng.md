@@ -17,6 +17,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Architecture](#architecture)
   - [Concepts](#concepts)
   - [Docker Quickstart](#docker-quickstart)
+  - [Kubernetes & Helm Chart](#kubernetes--helm-chart)
   - [Installation](#installation)
   - [Configuration](#configuration)
   - [HTTP Endpoint](#http-endpoint)
