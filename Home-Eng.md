@@ -101,7 +101,7 @@ docker-compose down -v
 ### Create your first database
 
 ```
-curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATABASE mydb"
+curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATABASE mydb WITH REPLICATION 2"
 ```
 
 ### Insert some data
@@ -237,14 +237,14 @@ Added meta node x at influxdb-meta-0x:8091
 > ```
 > Data Nodes
 > ==========
-> ID	TCP Address
+> ID  TCP Address  Version
 >
 > Meta Nodes
 > ==========
-> ID	TCP Address
-> 1 	 influxdb-meta-01:8091
-> 2 	 influxdb-meta-02:8091
-> 3 	 influxdb-meta-03:8091
+> ID  TCP Address            Version
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.0
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.0
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.0
 > ```
 
 ### Data node setup
@@ -327,16 +327,16 @@ Added data node y at influxdb-data-0x:8088
 > ```
 > Data Nodes
 > ==========
-> ID	TCP Address
-> 4 	 influxdb-data-01:8088
-> 5 	 influxdb-data-02:8088
+> ID  TCP Address            Version
+> 4   influxdb-data-01:8088  1.8.10-c1.1.0
+> 5   influxdb-data-02:8088  1.8.10-c1.1.0
 >
 > Meta Nodes
 > ==========
-> ID	TCP Address
-> 1 	 influxdb-meta-01:8091
-> 2 	 influxdb-meta-02:8091
-> 3 	 influxdb-meta-03:8091
+> ID  TCP Address            Version
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.0
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.0
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.0
 > ```
 
 ## Configuration
@@ -358,26 +358,13 @@ Compared with InfluxDB Enterprise, the following configuration settings are not 
 
 Data node:
 ```
-gossip-frequency
-[meta]
-  meta-insecure-tls
-  meta-auth-enabled
-  meta-internal-shared-secret
 [coordinator]
-  dial-timeout
-  pool-max-idle-streams
-  pool-max-idle-time
   allow-out-of-order-writes
   shard-reader-timeout
-  https-enabled
-  https-certificate
-  https-private-key
-  https-insecure-tls
 [monitor]
   remote-collect-interval
 [hinted-handoff]
   retry-concurrency
-  retry-rate-limit
   batch-size
   max-writes-pending
 [anti-entropy]
@@ -389,15 +376,8 @@ gossip-frequency
 Meta node:
 ```
 [meta]
-  auth-enabled
   ldap-allowed
-  https-insecure-tls
-  data-insecure-tls
-  gossip-frequency
-  announcement-expiration
   consensus-timeout
-  shared-secret
-  internal-shared-secret
 ```
 
 ## HTTP Endpoint
@@ -424,8 +404,6 @@ Please refer to: [Replace InfluxDB Cluster cluster meta nodes and data nodes](ht
 
 ### Rebalance clusters
 
-> **Note: Not yet supported**
-
 Please refer to: [Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/rebalance/)
 
 ### Hardware sizing guidelines
@@ -434,13 +412,15 @@ Please refer to: [Hardware sizing guidelines](https://docs.influxdata.com/enterp
 
 ### Enable HTTPS
 
-> **Note: Limited support**, for more information please see [Unsupported Settings](#unsupported-settings)
-
 Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/https_setup/)
+
+### Manage security
+
+Please refer to: [Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/security/)
 
 ### Manage clusters
 
-> **Note: Limited support**, `influxd-ctl` currently only supports `add-data`, `add-meta`, `remove-data`, `remove-meta`, `show`, `update-data`
+> **Note: Limited support**, `influxd-ctl` already supports 13 commands, the remaining 6 commands `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `entropy`, `ldap` are not yet supported
 
 Please refer to: [Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/cluster-commands/)
 
@@ -452,9 +432,13 @@ Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.inf
 
 ### Back up and restore
 
-> **Note: Not yet supported**
+> **Note: Limited support**, backup and restore (`influxd-ctl backup`, `influxd-ctl restore`) not yet supported
 
 Please refer to: [Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/)
+
+> **Note: Export and import supported** (`influx_inspect export`, `influx -import`)
+
+Please refer to: [Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/#exporting-and-importing-data)
 
 ### Log and trace
 

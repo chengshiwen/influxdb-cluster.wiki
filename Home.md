@@ -101,7 +101,7 @@ docker-compose down -v
 ### 创建 database
 
 ```
-curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATABASE mydb"
+curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATABASE mydb WITH REPLICATION 2"
 ```
 
 ### 写入一些数据
@@ -237,14 +237,14 @@ Added meta node x at influxdb-meta-0x:8091
 > ```
 > Data Nodes
 > ==========
-> ID  TCP Address
+> ID  TCP Address  Version
 >
 > Meta Nodes
 > ==========
-> ID  TCP Address
-> 1    influxdb-meta-01:8091
-> 2    influxdb-meta-02:8091
-> 3    influxdb-meta-03:8091
+> ID  TCP Address            Version
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.0
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.0
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.0
 > ```
 
 ### Data 节点设置
@@ -327,16 +327,16 @@ Added data node y at influxdb-data-0x:8088
 > ```
 > Data Nodes
 > ==========
-> ID  TCP Address
-> 4    influxdb-data-01:8088
-> 5    influxdb-data-02:8088
+> ID  TCP Address            Version
+> 4   influxdb-data-01:8088  1.8.10-c1.1.0
+> 5   influxdb-data-02:8088  1.8.10-c1.1.0
 >
 > Meta Nodes
 > ==========
-> ID  TCP Address
-> 1    influxdb-meta-01:8091
-> 2    influxdb-meta-02:8091
-> 3    influxdb-meta-03:8091
+> ID  TCP Address            Version
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.0
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.0
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.0
 > ```
 
 ## 配置
@@ -358,26 +358,13 @@ Added data node y at influxdb-data-0x:8088
 
 Data 节点:
 ```
-gossip-frequency
-[meta]
-  meta-insecure-tls
-  meta-auth-enabled
-  meta-internal-shared-secret
 [coordinator]
-  dial-timeout
-  pool-max-idle-streams
-  pool-max-idle-time
   allow-out-of-order-writes
   shard-reader-timeout
-  https-enabled
-  https-certificate
-  https-private-key
-  https-insecure-tls
 [monitor]
   remote-collect-interval
 [hinted-handoff]
   retry-concurrency
-  retry-rate-limit
   batch-size
   max-writes-pending
 [anti-entropy]
@@ -389,15 +376,8 @@ gossip-frequency
 Meta 节点:
 ```
 [meta]
-  auth-enabled
   ldap-allowed
-  https-insecure-tls
-  data-insecure-tls
-  gossip-frequency
-  announcement-expiration
   consensus-timeout
-  shared-secret
-  internal-shared-secret
 ```
 
 ## HTTP 接口
@@ -424,8 +404,6 @@ Meta 节点:
 
 ### 重新平衡集群
 
-> **注意：尚不支持**
-
 请参考: [重新平衡集群 / Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/rebalance/)
 
 ### 硬件数量评估指南
@@ -434,13 +412,15 @@ Meta 节点:
 
 ### 开启 HTTPS
 
-> **注意：有限支持**，更多信息请参考 [尚未支持的配置项](#尚未支持的配置项)
-
 请参考: [开启 HTTPS / Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/https_setup/)
+
+### 管理安全
+
+请参考: [管理安全 / Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/security/)
 
 ### 管理集群
 
-> **注意：有限支持**，`influxd-ctl` 当前仅支持 `add-data`，`add-meta`，`remove-data`，`remove-meta`，`show`，`update-data`
+> **注意：有限支持**，`influxd-ctl` 已经支持 13 个命令，剩余 6 个命令 `backup`、`restore`、`copy-shard-status`、`kill-copy-shard`、`entropy`、`ldap` 尚不支持
 
 请参考: [管理集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters)
 
@@ -452,9 +432,13 @@ Meta 节点:
 
 ### 备份和还原
 
-> **注意：尚不支持**
+> **注意：有限支持**，备份和还原 (`influxd-ctl backup`, `influxd-ctl restore`) 尚不支持
 
 请参考: [备份和还原 / Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/)
+
+> **注意：导出和导入已支持** (`influx_inspect export`, `influx -import`)
+
+请参考: [导出和导入数据 / Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/#exporting-and-importing-data)
 
 ### 日志和跟踪
 

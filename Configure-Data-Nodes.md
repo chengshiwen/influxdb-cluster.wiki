@@ -50,8 +50,6 @@ Data 节点的主机名。这必须可被集群的所有其它成员解析和访
 
 #### `gossip-frequency = "3s"`
 
-> **注意：尚不支持**
-
 将此节点的内部状态更新至集群的频率。
 
 环境变量: `INFLUXDB_GOSSIP_FREQUENCY`
@@ -78,8 +76,6 @@ Whether to use TLS when connecting to meta nodes. Set to `true` to if [`https-en
 
 #### `meta-insecure-tls = false`
 
-> **注意：尚不支持**
-
 Allows insecure TLS connections to meta nodes. This is useful when testing with self-signed certificates.
 
 Set to `true` to allow the data node to accept self-signed certificates if [`https-enabled`](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/#https-enabled-false) is set to `true`.
@@ -88,15 +84,11 @@ Set to `true` to allow the data node to accept self-signed certificates if [`htt
 
 #### `meta-auth-enabled = false`
 
-> **注意：尚不支持**
-
 Set to `true` if [`auth-enabled`](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/#auth-enabled-false) is set to `true` in the meta node configuration files. For JWT authentication, also see the [`meta-internal-shared-secret`](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/#meta-internal-shared-secret) configuration option.
 
 环境变量: `INFLUXDB_META_META_AUTH_ENABLED`
 
 #### `meta-internal-shared-secret = ""`
-
-> **注意：尚不支持**
 
 The shared secret used by the internal API for JWT authentication between InfluxDB nodes. This value must be the same as the [`internal-shared-secret`](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/#internal-shared-secret) specified in the meta node configuration file.
 
@@ -256,23 +248,17 @@ For information on InfluxDB `_internal` measurement statistics related to cluste
 
 #### `dial-timeout = "1s"`
 
-> **注意：尚不支持**
-
 The duration for which the meta node waits for a connection to a remote data node before the meta node attempts to connect to a different remote data node. This setting applies to queries only.
 
 环境变量: `INFLUXDB_COORDINATOR_DIAL_TIMEOUT`
 
 #### `pool-max-idle-time = "60s"`
 
-> **注意：尚不支持**
-
 The maximum time that a TCP connection to another data node remains idle in the connection pool. When the connection is idle longer than the specified duration, the inactive connection is reaped — retired or recycled — so that the connection pool is not filled with inactive connections. Reaping idle connections minimizes inactive connections, decreases system load, and prevents system failure.
 
 环境变量: `INFLUXDB_COORDINATOR_POOL_MAX_IDLE_TIME`
 
 #### `pool-max-idle-streams = 100`
-
-> **注意：尚不支持**
 
 The maximum number of idle RPC stream connections to retain in an idle pool between two nodes. When a new RPC request is issued, a connection is temporarily pulled from the idle pool, used, and then returned. If an idle pool is full and a stream connection is no longer required, the system closes the stream connection and resources become available. The number of active streams can exceed the maximum number of idle pool connections, but are not returned to the idle pool when released. Creating streams are relatively inexpensive operations to perform, so it is unlikely that changing this value will measurably improve performance between two nodes.
 
@@ -304,13 +290,9 @@ The default timeout set on shard readers. The time in which a query connection m
 
 #### `https-enabled = false`
 
-> **注意：尚不支持**
-
 Determines whether data nodes use HTTPS to communicate with each other.
 
 #### `https-certificate = ""`
-
-> **注意：尚不支持**
 
 The SSL certificate to use when HTTPS is enabled.
 The certificate should be a PEM-encoded bundle of the certificate and key.
@@ -318,13 +300,9 @@ If it is just the certificate, a key must be specified in `https-private-key`.
 
 #### `https-private-key = ""`
 
-> **注意：尚不支持**
-
 Use a separate private key location.
 
 #### `https-insecure-tls = false`
-
-> **注意：尚不支持**
 
 Whether data nodes will skip certificate validation communicating with each other over HTTPS. This is useful when testing with self-signed certificates.
 
@@ -443,8 +421,6 @@ Note that increasing `retry-concurrency` also increases network traffic.
 环境变量: `INFLUXDB_HINTED_HANDOFF_RETRY_CONCURRENCY`
 
 #### `retry-rate-limit = 0`
-
-> **注意：尚不支持**
 
 The rate limit (in bytes per second) that hinted handoff retries hints. A value of `0` disables the rate limit.
 
