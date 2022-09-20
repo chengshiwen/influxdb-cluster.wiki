@@ -393,6 +393,14 @@ Please refer to: [/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.
 
 Please refer to: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#write-http-endpoint)
 
+#### /api/v2/query HTTP endpoint
+
+Please refer to: [/api/v2/query/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
+
+#### /api/v2/write HTTP endpoint
+
+Please refer to: [/api/v2/write/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+
 ## Administration Guides
 
 ### Migrate InfluxDB OSS to InfluxDB Cluster
@@ -454,17 +462,17 @@ Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/
 ### v1.8.10-c1.2.0
 
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
-- Anti-Entropy: Anti-Entropy service and `influxd-ctl entropy` support
+- Anti-entropy: Anti-entropy service and `influxd-ctl entropy` support
 - Query management: `SHOW QUERIES` and `KILL QUERY <ID>` support
 - Role and permission
 
 ### v1.9.8-c1.2.0
 
-- Upgrade upstream to [v1.9.8](https://github.com/influxdata/influxdb/tree/v1.9.8)
+- Upgrade upstream to [v1.9.8](https://github.com/influxdata/influxdb/tree/v1.9.8), synchronized with [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
 
 ### v1.10.0-c1.2.0
 
-- Upgrade upstream to [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0)
+- Upgrade upstream to [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0), synchronized with [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
 
 ## Related Projects
 

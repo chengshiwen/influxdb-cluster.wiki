@@ -393,6 +393,14 @@ Meta 节点:
 
 请参考: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#write-http-endpoint)
 
+#### /api/v2/query HTTP 接口
+
+请参考: [/api/v2/query/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
+
+#### /api/v2/write HTTP 接口
+
+请参考: [/api/v2/write/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+
 ## 管理指南
 
 ### 迁移 InfluxDB OSS 到 InfluxDB Cluster
@@ -454,17 +462,17 @@ Meta 节点:
 ### v1.8.10-c1.2.0
 
 - 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
-- Anti-Entropy: Anti-Entropy 服务和 `influxd-ctl entropy` 支持
+- Anti-entropy: Anti-entropy 服务和 `influxd-ctl entropy` 支持
 - 查询管理: `SHOW QUERIES` 和 `KILL QUERY <ID>` 支持
 - 角色和权限
 
 ### v1.9.8-c1.2.0
 
-- 升级上游到 [v1.9.8](https://github.com/influxdata/influxdb/tree/v1.9.8)
+- 升级上游到 [v1.9.8](https://github.com/influxdata/influxdb/tree/v1.9.8)，同步 [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
 
 ### v1.10.0-c1.2.0
 
-- 升级上游到 [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0)
+- 升级上游到 [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0)，同步 [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
 
 ## 相关项目
 
