@@ -22,6 +22,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Configuration](#configuration)
   - [HTTP Endpoint](#http-endpoint)
   - [Administration Guides](#administration-guides)
+  - [Development Plans](#development-plans)
   - [Related Projects](#related-projects)
   - [Community & Communication](#community--communication)
 
@@ -447,6 +448,23 @@ Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influx
 ### Rename hosts
 
 Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
+
+## Development Plans
+
+### v1.8.10-c1.2.0
+
+- Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
+- Anti-Entropy: Anti-Entropy service and `influxd-ctl entropy` support
+- Query management: `SHOW QUERIES` and `KILL QUERY <ID>` support
+- Role and permission
+
+### v1.9.8-c1.2.0
+
+- Upgrade upstream to [v1.9.8](https://github.com/influxdata/influxdb/tree/v1.9.8)
+
+### v1.10.0-c1.2.0
+
+- Upgrade upstream to [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0)
 
 ## Related Projects
 

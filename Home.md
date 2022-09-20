@@ -22,6 +22,7 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [配置](#配置)
   - [HTTP 接口](#http-接口)
   - [管理指南](#管理指南)
+  - [开发计划](#开发计划)
   - [相关项目](#相关项目)
   - [社区 & 交流](#社区--交流)
 
@@ -420,7 +421,7 @@ Meta 节点:
 
 ### 管理集群
 
-> **注意：有限支持**，`influxd-ctl` 已经支持 13 个命令，剩余 6 个命令 `backup`、`restore`、`copy-shard-status`、`kill-copy-shard`、`entropy`、`ldap` 尚不支持
+> **注意：有限支持**，`influxd-ctl` 已经支持 13 个命令，剩余 6 个命令 `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `entropy`, `ldap` 尚不支持
 
 请参考: [管理集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters)
 
@@ -447,6 +448,23 @@ Meta 节点:
 ### 重命名主机
 
 请参考: [重命名主机 / Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
+
+## 开发计划
+
+### v1.8.10-c1.2.0
+
+- 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
+- Anti-Entropy: Anti-Entropy 服务和 `influxd-ctl entropy` 支持
+- 查询管理: `SHOW QUERIES` 和 `KILL QUERY <ID>` 支持
+- 角色和权限
+
+### v1.9.8-c1.2.0
+
+- 升级上游到 [v1.9.8](https://github.com/influxdata/influxdb/tree/v1.9.8)
+
+### v1.10.0-c1.2.0
+
+- 升级上游到 [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0)
 
 ## 相关项目
 
