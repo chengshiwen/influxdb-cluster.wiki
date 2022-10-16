@@ -243,9 +243,9 @@ Added meta node x at influxdb-meta-0x:8091
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.0
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.0
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.0
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.1
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.1
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.1
 > ```
 
 ### Data node setup
@@ -329,15 +329,15 @@ Added data node y at influxdb-data-0x:8088
 > Data Nodes
 > ==========
 > ID  TCP Address            Version
-> 4   influxdb-data-01:8088  1.8.10-c1.1.0
-> 5   influxdb-data-02:8088  1.8.10-c1.1.0
+> 4   influxdb-data-01:8088  1.8.10-c1.1.1
+> 5   influxdb-data-02:8088  1.8.10-c1.1.1
 >
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.0
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.0
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.0
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.1
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.1
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.1
 > ```
 
 ## Configuration
@@ -360,14 +360,12 @@ Compared with InfluxDB Enterprise, the following configuration settings are not 
 Data node:
 ```
 [coordinator]
-  allow-out-of-order-writes
   shard-reader-timeout
 [monitor]
   remote-collect-interval
 [hinted-handoff]
   retry-concurrency
   batch-size
-  max-writes-pending
 [anti-entropy]
   max-fetch
   max-sync

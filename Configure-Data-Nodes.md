@@ -266,8 +266,6 @@ The maximum number of idle RPC stream connections to retain in an idle pool betw
 
 #### `allow-out-of-order-writes = false`
 
-> **注意：尚不支持**
-
 By default, this option is set to false and writes are processed in the order that they are received. This means if any points are in the hinted handoff (HH) queue for a shard, all incoming points must go into the HH queue.
 
 If true, writes may process in a different order than they were received. This can reduce the time required to drain the HH queue and increase throughput during recovery.
@@ -374,13 +372,11 @@ The maximum number of bytes to write to a shard in a single request.
 
 环境变量: `INFLUXDB_HINTED_HANDOFF_BATCH_SIZE`
 
-#### `max-pending-writes = 1024`
-
-> **注意：尚不支持**
+#### `max-writes-pending = 1024`
 
 The maximum number of incoming pending writes allowed in the hinted handoff queue.
 
-环境变量: `INFLUXDB_HINTED_HANDOFF_MAX_PENDING_WRITES`
+环境变量: `INFLUXDB_HINTED_HANDOFF_MAX_WRITES_PENDING`
 
 #### `dir = "/var/lib/influxdb/hh"`
 
