@@ -99,6 +99,8 @@ influxd-ctl show
 docker-compose down -v
 ```
 
+> **注**: 要持久化容器中的数据，请务必挂载所有 Meta 和 Data 节点的 `/etc/influxdb` 和 `/var/lib/influxdb` 目录。
+
 ### 创建 database
 
 ```
@@ -150,6 +152,8 @@ helm install influxdb-cluster ./influxdb-cluster
 ```
 
 将会启动 1 个名为 influxdb-cluster 的 release。
+
+> **注**: 要持久化容器中的数据，请务必挂载所有 Meta 和 Data 节点的 `/var/lib/influxdb` 目录至 PVCs。
 
 ## 安装
 

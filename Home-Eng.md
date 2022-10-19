@@ -99,6 +99,8 @@ Stop and remove them when they are no longer in use:
 docker-compose down -v
 ```
 
+**Note**: To persist data in containers, be sure to mount the directories `/etc/influxdb` and `/var/lib/influxdb` for all meta and data nodes.
+
 ### Create your first database
 
 ```
@@ -150,6 +152,8 @@ helm install influxdb-cluster ./influxdb-cluster
 ```
 
 A release named influxdb-cluster will be started.
+
+**Note**: To persist data in containers, be sure to mount the directory `/var/lib/influxdb` to PVCs for all meta and data nodes.
 
 ## Installation
 
