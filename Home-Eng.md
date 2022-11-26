@@ -22,6 +22,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Configuration](#configuration)
   - [HTTP Endpoint](#http-endpoint)
   - [Administration Guides](#administration-guides)
+  - [Release Notes](#release-notes)
   - [Development Plans](#development-plans)
   - [Related Projects](#related-projects)
   - [Community & Communication](#community--communication)
@@ -397,11 +398,11 @@ Please refer to: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.
 
 #### /api/v2/query HTTP endpoint
 
-Please refer to: [/api/v2/query/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
+Please refer to: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
 
 #### /api/v2/write HTTP endpoint
 
-Please refer to: [/api/v2/write/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
 
 ## Administration Guides
 
@@ -459,13 +460,16 @@ Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influx
 
 Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
 
+## Release Notes
+
+Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/influxdb-cluster/releases)
+
 ## Development Plans
 
 ### v1.8.10-c1.2.0
 
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
 - Anti-entropy: Anti-entropy service and `influxd-ctl entropy` support
-- Query management: `SHOW QUERIES` and `KILL QUERY <ID>` support
 - Role and permission
 
 ### v1.9.8-c1.2.0

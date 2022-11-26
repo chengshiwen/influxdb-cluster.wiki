@@ -22,6 +22,7 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [配置](#配置)
   - [HTTP 接口](#http-接口)
   - [管理指南](#管理指南)
+  - [发版说明](#发版说明)
   - [开发计划](#开发计划)
   - [相关项目](#相关项目)
   - [社区 & 交流](#社区--交流)
@@ -397,11 +398,11 @@ Meta 节点:
 
 #### /api/v2/query HTTP 接口
 
-请参考: [/api/v2/query/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
+请参考: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
 
 #### /api/v2/write HTTP 接口
 
-请参考: [/api/v2/write/ HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+请参考: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
 
 ## 管理指南
 
@@ -459,13 +460,16 @@ Meta 节点:
 
 请参考: [重命名主机 / Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
 
+## 发版说明
+
+请参考: [发版说明](https://github.com/chengshiwen/influxdb-cluster/wiki/Release-Notes)
+
 ## 开发计划
 
 ### v1.8.10-c1.2.0
 
 - 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
 - Anti-entropy: Anti-entropy 服务和 `influxd-ctl entropy` 支持
-- 查询管理: `SHOW QUERIES` 和 `KILL QUERY <ID>` 支持
 - 角色和权限
 
 ### v1.9.8-c1.2.0
