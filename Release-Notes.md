@@ -8,7 +8,6 @@
 [![Docker pulls](https://img.shields.io/docker/pulls/chengshiwen/influxdb.svg)](https://hub.docker.com/r/chengshiwen/influxdb)
 
 ## v1.8.10-c1.1.2 [2022-12-11]
--------------------
 
 ### Features
 
@@ -22,7 +21,7 @@
 - influxql: 修复集群上的 `explain` 和 `explain analyze` 语句
 - influxql: 修复集群上的 `show measurement cardinality` 和 `show series cardinality` 语句
 
-**Note**: 所有 influxql ([influx query language](https://docs.influxdata.com/influxdb/v1.8/query_language/)) 语句在集群上都已经支持.
+**Note**: 所有 influxql ([influx query language](https://docs.influxdata.com/influxdb/v1.8/query_language/)) 语句在集群上都已经支持
 
 ## v1.8.10-c1.1.1 [2022-10-16]
 
@@ -50,13 +49,13 @@
 
 - influxd-ctl: 支持全局选项 `-auth-type`, `-pwd`, `-secret` 和 `-user`
 - influxd-ctl: 支持子命令 `copy-shard`, `join`, `leave`, `remove-shard`, `show-shards`, `token` 和 `truncate-shards`
-- influxd-ctl: remove-data: 在 data 节点移除后移除 data 目录
-- influxd-ctl: remove-meta: 在 meta 节点移除后移除 meta 目录
-- influxd-ctl: show: 显示 `version` 列用以健康检查
+- influxd-ctl: remove-data 在 data 节点移除后，自动移除 data 目录
+- influxd-ctl: remove-meta 在 meta 节点移除后，自动移除 meta 目录
+- influxd-ctl: show 显示 `version` 列用以健康检查
 - config: 支持 meta 和 data 节点配置中共计 19 个设置项
-- https: 支持 meta 和 data 节点的 https 和 authorization
-- auth: 支持 meta 和 data 节点的 jwt 和 basic authentication
-- gossip: 支持在 influxd-meta 和 influxd 之间的 gossip announcement
+- https: 支持 meta 和 data 节点的 https 通信
+- auth: 支持 meta 和 data 节点的 jwt 和 basic 认证
+- gossip: 支持 meta 和 data 节点的 gossip announcement
 - query: 跳过持有查询所需分片的失败节点（如果另一个节点上有副本，它将在该节点上重试）
 - hinted-handoff: 重构 hinted handoff 以确保清除在 node/shard/segment 目录结构下的数据
 - hinted-handoff: 当数据节点被移除时，自动移除 hinted handoff 队列以避免手动清理
@@ -66,7 +65,7 @@
 ### Bugfixes
 
 - influx_inspect: 在 influx_inspect export 中导出多个保留策略的问题 [#23197](https://github.com/influxdata/influxdb/pull/23197)
-- iterator: float, integer, string and boolean iterator finalized by GC
+- iterator: float, integer, string 和 boolean iterator finalized by GC
 - query: `show measurements`, `show tag keys`, `show tag values`, `show field keys` 和 `show series` 只查询本地数据
 - query: `/query` 接口中 `node_id` 未生效
 - hinted-handoff: segment is full
