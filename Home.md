@@ -20,6 +20,7 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [Kubernetes & Helm Chart](#kubernetes--helm-chart)
   - [安装](#安装)
   - [配置](#配置)
+  - [查询](#查询)
   - [HTTP 接口](#http-接口)
   - [管理指南](#管理指南)
   - [发版说明](#发版说明)
@@ -248,9 +249,9 @@ Added meta node x at influxdb-meta-0x:8091
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.1
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.1
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.1
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
 > ```
 
 ### Data 节点设置
@@ -334,15 +335,15 @@ Added data node y at influxdb-data-0x:8088
 > Data Nodes
 > ==========
 > ID  TCP Address            Version
-> 4   influxdb-data-01:8088  1.8.10-c1.1.1
-> 5   influxdb-data-02:8088  1.8.10-c1.1.1
+> 4   influxdb-data-01:8088  1.8.10-c1.1.2
+> 5   influxdb-data-02:8088  1.8.10-c1.1.2
 >
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.1
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.1
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.1
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
 > ```
 
 ## 配置
@@ -383,6 +384,16 @@ Meta 节点:
   ldap-allowed
   consensus-timeout
 ```
+
+## 查询
+
+### InfluxQL
+
+请参考: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/influxdb/v1.8/query_language/)
+
+### Flux
+
+请参考: [Flux data scripting language](https://docs.influxdata.com/influxdb/v1.8/flux/)
 
 ## HTTP 接口
 
@@ -488,7 +499,7 @@ Meta 节点:
 | [influxdata/influxdb-relay](https://github.com/influxdata/influxdb-relay)       | ![GitHub stars](https://img.shields.io/github/stars/influxdata/influxdb-relay.svg?label=)    | Service to replicate InfluxDB data for high availability  | 官方出品，已长期不维护，缺少很多功能，例如不支持数据分片（见**注 1**）                                                                                                   |
 | [shell909090/influx-proxy](https://github.com/shell909090/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/shell909090/influx-proxy.svg?label=)     | High availability proxy layer to InfluxDB by InfluxData   | 饿了么出品，受 influxdb-relay 启发，已长期不维护，缺少一些功能（见**注 1**）                                                                                            |
 | [chengshiwen/influx-proxy](https://github.com/chengshiwen/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influx-proxy.svg?label=)     | InfluxDB Proxy with High Availability and Consistent Hash | Forked 于 shell909090/influx-proxy，支持更多功能，具有高可用性、一致性哈希（见**注 1**），**生产环境已就绪**                                                              |
-| [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg?label=)            | Open-Source replacement for InfluxDB Enterprise           | 低质量且复杂的代码（见**注 2**），bugs 众多，基于 InfluxDB 1.7.4，只实现了 InfluxDB Cluster 特性的 **15%**，难以维护，无法保持与 InfluxDB 上游代码同步升级，**生产环境尚未就绪** |
+| [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg?label=)            | Open-Source replacement for InfluxDB Enterprise           | 低质量且复杂的代码（见**注 2**），bugs 众多，基于 InfluxDB 1.7.4，只实现了 InfluxDB Cluster 特性的 **10%**，难以维护，无法保持与 InfluxDB 上游代码同步升级，**生产环境尚未就绪** |
 | [spring-avengers/influx-proxy](https://github.com/spring-avengers/influx-proxy) | ![GitHub stars](https://img.shields.io/github/stars/spring-avengers/influx-proxy.svg?label=) | A proxy for InfluxDB like codis                           | 已长期不维护，很多功能缺失，**生产环境尚未就绪**                                                                                                                       |
 | [derek0377/influxdb-cluster](https://github.com/derek0377/influxdb-cluster)     | ![GitHub stars](https://img.shields.io/github/stars/derek0377/influxdb-cluster.svg?label=)   | InfluxDB cluster proxy like codis                         | 已长期不维护，很多功能缺失，**生产环境尚未就绪**                                                                                                                       |
 | [jasonjoo2010/chronus](https://github.com/jasonjoo2010/chronus)                 | ![GitHub stars](https://img.shields.io/github/stars/jasonjoo2010/chronus.svg?label=)         | InfluxDB cluster based on version 1.8.3                   | 程序设计和行为不同于 InfluxDB Enterprise，很多功能缺失，**生产环境尚未就绪**                                                                                            |

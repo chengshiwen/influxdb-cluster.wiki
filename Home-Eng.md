@@ -20,6 +20,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Kubernetes & Helm Chart](#kubernetes--helm-chart)
   - [Installation](#installation)
   - [Configuration](#configuration)
+  - [Query](#query)
   - [HTTP Endpoint](#http-endpoint)
   - [Administration Guides](#administration-guides)
   - [Release Notes](#release-notes)
@@ -248,9 +249,9 @@ Added meta node x at influxdb-meta-0x:8091
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.1
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.1
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.1
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
 > ```
 
 ### Data node setup
@@ -334,15 +335,15 @@ Added data node y at influxdb-data-0x:8088
 > Data Nodes
 > ==========
 > ID  TCP Address            Version
-> 4   influxdb-data-01:8088  1.8.10-c1.1.1
-> 5   influxdb-data-02:8088  1.8.10-c1.1.1
+> 4   influxdb-data-01:8088  1.8.10-c1.1.2
+> 5   influxdb-data-02:8088  1.8.10-c1.1.2
 >
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.1
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.1
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.1
+> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
+> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
+> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
 > ```
 
 ## Configuration
@@ -383,6 +384,16 @@ Meta node:
   ldap-allowed
   consensus-timeout
 ```
+
+## Query
+
+### InfluxQL
+
+Please refer to: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/influxdb/v1.8/query_language/)
+
+### Flux
+
+Please refer to: [Flux data scripting language](https://docs.influxdata.com/influxdb/v1.8/flux/)
 
 ## HTTP Endpoint
 
@@ -488,7 +499,7 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 | [influxdata/influxdb-relay](https://github.com/influxdata/influxdb-relay)       | ![GitHub stars](https://img.shields.io/github/stars/influxdata/influxdb-relay.svg?label=)    | Service to replicate InfluxDB data for high availability  | Officially produced, but not maintained for a long time, many features are missing, like data sharding is not supported (See **Note 1**)                                                                                                         |
 | [shell909090/influx-proxy](https://github.com/shell909090/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/shell909090/influx-proxy.svg?label=)     | High availability proxy layer to InfluxDB by InfluxData   | Ele.me produced, inspired by influxdb-relay, but not maintained for a long time, some features are missing (See **Note 1**)                                                                                                                      |
 | [chengshiwen/influx-proxy](https://github.com/chengshiwen/influx-proxy)         | ![GitHub stars](https://img.shields.io/github/stars/chengshiwen/influx-proxy.svg?label=)     | InfluxDB Proxy with High Availability and Consistent Hash | Forked from shell909090/influx-proxy, more features supported with high availability and consistent hash (See **Note 1**), **ready for production**                                                                                              |
-| [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg?label=)            | Open-Source replacement for InfluxDB Enterprise           | Low quality and complex code with many bugs (See **Note 2**) based on InfluxDB 1.7.4, only **15%** of InfluxDB Cluster features are implemented, hard to maintain and unable to keep up with the InfluxDB upstream, **not ready for production** |
+| [freetsdb/freetsdb](https://github.com/freetsdb/freetsdb)                       | ![GitHub stars](https://img.shields.io/github/stars/freetsdb/freetsdb.svg?label=)            | Open-Source replacement for InfluxDB Enterprise           | Low quality and complex code with many bugs (See **Note 2**) based on InfluxDB 1.7.4, only **10%** of InfluxDB Cluster features are implemented, hard to maintain and unable to keep up with the InfluxDB upstream, **not ready for production** |
 | [spring-avengers/influx-proxy](https://github.com/spring-avengers/influx-proxy) | ![GitHub stars](https://img.shields.io/github/stars/spring-avengers/influx-proxy.svg?label=) | A proxy for InfluxDB like codis                           | Not maintained for a long time, many features are missing, **not ready for production**                                                                                                                                                          |
 | [derek0377/influxdb-cluster](https://github.com/derek0377/influxdb-cluster)     | ![GitHub stars](https://img.shields.io/github/stars/derek0377/influxdb-cluster.svg?label=)   | InfluxDB cluster proxy like codis                         | Not maintained for a long time, many features are missing, **not ready for production**                                                                                                                                                          |
 | [jasonjoo2010/chronus](https://github.com/jasonjoo2010/chronus)                 | ![GitHub stars](https://img.shields.io/github/stars/jasonjoo2010/chronus.svg?label=)         | InfluxDB cluster based on version 1.8.3                   | Program design and behavior differ from InfluxDB Enterprise, many features are missing, **not ready for production**                                                                                                                             |
