@@ -21,7 +21,7 @@
 - influxql: 修复集群上的 `explain` 和 `explain analyze` 语句
 - influxql: 修复集群上的 `show measurement cardinality` 和 `show series cardinality` 语句
 
-**Note**: 所有 influxql ([influx query language](https://docs.influxdata.com/influxdb/v1.8/query_language/)) 语句在集群上都已经支持
+**注**: 所有 influxql ([influx query language](https://docs.influxdata.com/influxdb/v1.8/query_language/)) 语句在集群上都已经支持
 
 ## v1.8.10-c1.1.1 [2022-10-16]
 
