@@ -22,6 +22,7 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [配置](#配置)
   - [查询](#查询)
   - [HTTP 接口](#http-接口)
+  - [Web UI & GUI](#web-ui--gui)
   - [管理指南](#管理指南)
   - [发版说明](#发版说明)
   - [开发计划](#开发计划)
@@ -414,6 +415,17 @@ Meta 节点:
 #### /api/v2/write HTTP 接口
 
 请参考: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+
+## Web UI & GUI
+
+### Web UI
+
+- [Chronograf](https://docs.influxdata.com/chronograf/): Chronograf 是 InfluxData 的开源 Web 应用程序
+- [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): 早期 InfluxDB 的 [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), 它从 InfluxDB v1.3 开始被废弃和移除
+
+### GUI
+
+- [InfluxDB Studio](https://github.com/CymaticLabs/InfluxDBStudio): InfluxDB Studio 是 InfluxDB 时序数据库的桌面 UI 管理工具
 
 ## 管理指南
 

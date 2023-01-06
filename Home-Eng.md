@@ -22,6 +22,7 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Configuration](#configuration)
   - [Query](#query)
   - [HTTP Endpoint](#http-endpoint)
+  - [Web UI & GUI](#web-ui--gui)
   - [Administration Guides](#administration-guides)
   - [Release Notes](#release-notes)
   - [Development Plans](#development-plans)
@@ -414,6 +415,17 @@ Please refer to: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/influ
 #### /api/v2/write HTTP endpoint
 
 Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+
+## Web UI & GUI
+
+### Web UI
+
+- [Chronograf](https://docs.influxdata.com/chronograf/): Chronograf is InfluxData’s open source web application
+- [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): The earlier InfluxDB's [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), which was deprecated and removed from InfluxDB v1.3
+
+### GUI
+
+- [InfluxDB Studio](https://github.com/CymaticLabs/InfluxDBStudio): InfluxDB Studio is a desktop UI management tool for the InfluxDB time series database
 
 ## Administration Guides
 
