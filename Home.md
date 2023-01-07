@@ -421,7 +421,7 @@ Meta 节点:
 ### Web UI
 
 - [Chronograf](https://docs.influxdata.com/chronograf/): Chronograf 是 InfluxData 的开源 Web 应用程序
-- [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): 早期 InfluxDB 的 [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), 它从 InfluxDB v1.3 开始被废弃和移除
+- [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): 早期 InfluxDB 的 [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), 它从 InfluxDB v1.3 开始被移除
 
 ### GUI
 

@@ -421,7 +421,7 @@ Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influ
 ### Web UI
 
 - [Chronograf](https://docs.influxdata.com/chronograf/): Chronograf is InfluxData’s open source web application
-- [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): The earlier InfluxDB's [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), which was deprecated and removed from InfluxDB v1.3
+- [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): The earlier InfluxDB's [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), which was removed from InfluxDB v1.3
 
 ### GUI
 
