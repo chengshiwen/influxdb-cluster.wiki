@@ -168,7 +168,7 @@ Complete the following steps to install an InfluxDB Cluster in your own environm
 
 ### Meta node setup
 
-#### 0. Requirements
+#### 0. Setup description and requirements
 
 The Production Installation process sets up three meta nodes, with each meta node running on its own server.
 
@@ -257,7 +257,7 @@ Added meta node x at influxdb-meta-0x:8091
 
 ### Data node setup
 
-#### 0. Requirements
+#### 0. Setup description and requirements
 
 The Production Installation process sets up two data nodes and each data node runs on its own server.
 

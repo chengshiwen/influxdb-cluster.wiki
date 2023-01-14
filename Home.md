@@ -168,7 +168,7 @@ helm install influxdb-cluster ./influxdb-cluster
 
 ### Meta 节点设置
 
-#### 0. 要求
+#### 0. 设置说明和要求
 
 生产环境安装过程设置三个 Meta 节点，每个 Meta 节点在自己的服务器上运行。
 
@@ -257,7 +257,7 @@ Added meta node x at influxdb-meta-0x:8091
 
 ### Data 节点设置
 
-#### 0. 要求
+#### 0. 设置说明和要求
 
 生产环境安装过程设置两个 Data 节点，每个 Data 节点在自己的服务器上运行。
 
