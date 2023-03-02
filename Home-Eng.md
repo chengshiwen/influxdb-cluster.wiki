@@ -528,4 +528,4 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 - [DingTalk Group](https://page.dingtalk.com/wow/dingtalk/act/en-home): `41579095` (Chinese)
 - [WeChat Group](https://www.wechat.com/en): Scan the code directly to join the WeChat group, or add the broker (WeChat ID `shiwen-asst`) who will add you into the group (Chinese)
 
-[[image/wechat-group-eng.jpeg]]
+<img src="https://github.com/chengshiwen/influxdb-cluster/wiki/image/wechat-group-eng.jpeg" alt="wechat-group-eng" width="350">
