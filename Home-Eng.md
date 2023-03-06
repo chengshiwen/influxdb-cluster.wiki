@@ -499,9 +499,9 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 
 - Upgrade upstream to [v1.9.9](https://github.com/influxdata/influxdb/tree/v1.9.9), synchronized with [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
 
-### v1.10.0-c1.2.0
+### v1.10.1-c1.2.0
 
-- Upgrade upstream to [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0), synchronized with [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
+- Upgrade upstream to [v1.10.1](https://github.com/influxdata/influxdb/tree/v1.10.1), synchronized with [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
 
 ## Related Projects
 

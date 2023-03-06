@@ -499,9 +499,9 @@ Meta 节点:
 
 - 升级上游到 [v1.9.9](https://github.com/influxdata/influxdb/tree/v1.9.9)，同步 [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
 
-### v1.10.0-c1.2.0
+### v1.10.1-c1.2.0
 
-- 升级上游到 [v1.10.0](https://github.com/influxdata/influxdb/tree/v1.10.0)，同步 [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
+- 升级上游到 [v1.10.1](https://github.com/influxdata/influxdb/tree/v1.10.1)，同步 [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
 
 ## 相关项目
 
