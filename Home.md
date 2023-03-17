@@ -495,13 +495,13 @@ Meta 节点:
 - Anti-entropy: Anti-entropy 服务和 `influxd-ctl entropy` 支持
 - 角色和权限
 
-### v1.9.9-c1.2.0
+### v1.9.10-c1.2.0
 
-- 升级上游到 [v1.9.9](https://github.com/influxdata/influxdb/tree/v1.9.9)，同步 [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
+- 升级上游到 [v1.9.10](https://github.com/influxdata/influxdb/tree/v1.9.10)，同步 [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
 
-### v1.10.1-c1.2.0
+### v1.10.2-c1.2.0
 
-- 升级上游到 [v1.10.1](https://github.com/influxdata/influxdb/tree/v1.10.1)，同步 [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
+- 升级上游到 [v1.10.2](https://github.com/influxdata/influxdb/tree/v1.10.2)，同步 [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
 
 ## 相关项目
 
