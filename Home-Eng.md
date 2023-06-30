@@ -495,13 +495,13 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 - Anti-entropy: Anti-entropy service and `influxd-ctl entropy` support
 - Role and permission
 
-### v1.9.11-c1.2.0
+### v1.9.12-c1.2.0
 
-- Upgrade upstream to [v1.9.11](https://github.com/influxdata/influxdb/tree/v1.9.11), synchronized with [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
+- Upgrade upstream to [v1.9.12](https://github.com/influxdata/influxdb/tree/v1.9.12), synchronized with [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
 
-### v1.10.3-c1.2.0
+### v1.10.4-c1.2.0
 
-- Upgrade upstream to [v1.10.3](https://github.com/influxdata/influxdb/tree/v1.10.3), synchronized with [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
+- Upgrade upstream to [v1.10.4](https://github.com/influxdata/influxdb/tree/v1.10.4), synchronized with [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
 
 ## Related Projects
 
