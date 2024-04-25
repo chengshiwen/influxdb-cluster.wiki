@@ -50,7 +50,7 @@ InfluxDB Cluster is easy to maintain, and can be updated in real time with upstr
 
 An InfluxDB Cluster installation consists of two separate groups of processes: data nodes and meta nodes. Communication within a cluster looks like this:
 
-![architecture.png](https://iili.io/Vw1XTB.png)
+![architecture.png](https://github.com/chengshiwen/influxdb-cluster/wiki/image/architecture.png)
 
 Network Architecture:
 

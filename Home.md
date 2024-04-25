@@ -50,7 +50,7 @@ InfluxDB Cluster 易于维护，可以与上游 [InfluxDB 1.x](https://github.co
 
 InfluxDB Cluster 安装由两组独立的进程组成：Data 节点和 Meta 节点。集群内的通信如下所示：
 
-![architecture.png](https://iili.io/Vw1XTB.png)
+![architecture.png](https://github.com/chengshiwen/influxdb-cluster/wiki/image/architecture.png)
 
 网络架构图：
 
