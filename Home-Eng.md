@@ -229,7 +229,7 @@ influxd-ctl add-meta influxdb-meta-02:8091
 influxd-ctl add-meta influxdb-meta-03:8091
 ```
 
-> **Note**: If you only want to use the IP address instead of the hostname, then you should add the `-bind` option to specify the binding HTTP address of the meta node to be connected (the default value is `localhost:8091`), execute:
+> **Note**: If you only want to use the IP address instead of the hostname, then you should add the [`-bind`](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters#--bind-hostnameport-) option to specify the binding HTTP address of the meta node to be connected (the default value is `localhost:8091`), execute:
 > ```
 > influxd-ctl -bind meta-01-ip:8091 add-meta meta-01-ip:8091
 > influxd-ctl -bind meta-01-ip:8091 add-meta meta-02-ip:8091
@@ -326,7 +326,7 @@ influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
 
-> **Note**: If you only want to use the IP address instead of the hostname, then you should add the `-bind` option to specify the binding HTTP address of the meta node to be connected (the default value is `localhost:8091`), execute:
+> **Note**: If you only want to use the IP address instead of the hostname, then you should add the [`-bind`](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters#--bind-hostnameport-) option to specify the binding HTTP address of the meta node to be connected (the default value is `localhost:8091`), execute:
 > ```
 > influxd-ctl -bind meta-01-ip:8091 add-data data-01-ip:8088
 > influxd-ctl -bind meta-01-ip:8091 add-data data-02-ip:8088
