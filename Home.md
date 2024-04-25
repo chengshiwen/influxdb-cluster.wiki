@@ -229,6 +229,13 @@ influxd-ctl add-meta influxdb-meta-02:8091
 influxd-ctl add-meta influxdb-meta-03:8091
 ```
 
+> **注意**: 如果您只想使用 IP 地址而不是主机名，则应该添加 `-bind` 选项，指定要连接的 Meta 节点的绑定 HTTP 地址（默认值为 `localhost:8091`），执行：
+> ```
+> influxd-ctl -bind meta-01-ip:8091 add-meta meta-01-ip:8091
+> influxd-ctl -bind meta-01-ip:8091 add-meta meta-02-ip:8091
+> influxd-ctl -bind meta-01-ip:8091 add-meta meta-03-ip:8091
+> ```
+
 预期的输出是：
 
 ```
@@ -318,6 +325,12 @@ hostname="influxdb-data-0x"
 influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
+
+> **注意**: 如果您只想使用 IP 地址而不是主机名，则应该添加 `-bind` 选项，指定要连接的 Meta 节点的绑定 HTTP 地址（默认值为 `localhost:8091`），执行：
+> ```
+> influxd-ctl -bind meta-01-ip:8091 add-data data-01-ip:8088
+> influxd-ctl -bind meta-01-ip:8091 add-data data-02-ip:8088
+> ```
 
 预期的输出是：
 

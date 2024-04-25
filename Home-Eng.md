@@ -229,6 +229,13 @@ influxd-ctl add-meta influxdb-meta-02:8091
 influxd-ctl add-meta influxdb-meta-03:8091
 ```
 
+> **Note**: If you only want to use the IP address instead of the hostname, then you should add the `-bind` option to specify the binding HTTP address of the meta node to be connected (the default value is `localhost:8091`), execute:
+> ```
+> influxd-ctl -bind meta-01-ip:8091 add-meta meta-01-ip:8091
+> influxd-ctl -bind meta-01-ip:8091 add-meta meta-02-ip:8091
+> influxd-ctl -bind meta-01-ip:8091 add-meta meta-03-ip:8091
+> ```
+
 The expected output is:
 
 ```
@@ -318,6 +325,12 @@ Run the `add-data` command once and only once for each data node you are joining
 influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
+
+> **Note**: If you only want to use the IP address instead of the hostname, then you should add the `-bind` option to specify the binding HTTP address of the meta node to be connected (the default value is `localhost:8091`), execute:
+> ```
+> influxd-ctl -bind meta-01-ip:8091 add-data data-01-ip:8088
+> influxd-ctl -bind meta-01-ip:8091 add-data data-02-ip:8088
+> ```
 
 The expected output is:
 
