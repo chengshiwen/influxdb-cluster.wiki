@@ -234,6 +234,7 @@ influxd-ctl add-meta influxdb-meta-03:8091
 > influxd-ctl -bind meta-01-ip:8091 add-meta meta-01-ip:8091
 > influxd-ctl -bind meta-01-ip:8091 add-meta meta-02-ip:8091
 > influxd-ctl -bind meta-01-ip:8091 add-meta meta-03-ip:8091
+> influxd-ctl -bind meta-01-ip:8091 show
 > ```
 
 The expected output is:
@@ -330,6 +331,7 @@ influxd-ctl add-data influxdb-data-02:8088
 > ```
 > influxd-ctl -bind meta-01-ip:8091 add-data data-01-ip:8088
 > influxd-ctl -bind meta-01-ip:8091 add-data data-02-ip:8088
+> influxd-ctl -bind meta-01-ip:8091 show
 > ```
 
 The expected output is:
