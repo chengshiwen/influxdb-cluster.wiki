@@ -327,6 +327,12 @@ influxd-ctl add-data influxdb-data-01:8088
 influxd-ctl add-data influxdb-data-02:8088
 ```
 
+> **注意**: 如果您在 Data 节点上，则应该添加 [`-bind`](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters#--bind-hostnameport-) 选项，指定要连接的 Meta 节点的绑定地址（默认值为 `localhost:8091`），执行：
+> ```
+> influxd-ctl -bind influxdb-meta-01:8091 add-data influxdb-data-01:8088
+> influxd-ctl -bind influxdb-meta-01:8091 add-data influxdb-data-02:8088
+> influxd-ctl -bind influxdb-meta-01:8091 show
+> ```
 > **注意**: 如果您只想使用 IP 地址而不是主机名，则应该添加 [`-bind`](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters#--bind-hostnameport-) 选项，指定要连接的 Meta 节点的绑定 HTTP 地址（默认值为 `localhost:8091`），执行：
 > ```
 > influxd-ctl -bind meta-01-ip:8091 add-data data-01-ip:8088
