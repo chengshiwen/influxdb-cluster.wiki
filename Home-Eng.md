@@ -192,7 +192,7 @@ Ensure that your servers' hostnames and IP addresses are added to your networkâ€
 
 > **Verification steps**:
 >
-> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> Before proceeding with the installation, verify on each meta and data server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
 > ```
 > ping -qc 1 influxdb-meta-01
 > ping -qc 1 influxdb-meta-02
@@ -287,7 +287,7 @@ Ensure that your servers' hostnames and IP addresses are added to your networkâ€
 
 > **Verification steps**:
 >
-> Before proceeding with the installation, verify on each server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
+> Before proceeding with the installation, verify on each meta and data server that the other servers are resolvable. Here is an example set of shell commands using `ping`:
 > ```
 > ping -qc 1 influxdb-data-01
 > ping -qc 1 influxdb-data-02

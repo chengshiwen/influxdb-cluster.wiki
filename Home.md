@@ -192,7 +192,7 @@ InfluxDB Cluster 需要 **至少三个 Meta 节点** 和 **奇数个 Meta 节点
 
 > **验证步骤**:
 >
-> 在继续安装之前，请在每台服务器上验证其他服务器是否可解析。下面是一组使用 `ping` 的 shell 命令示例：
+> 在继续安装之前，请在 Meta 和 Data 每台服务器上验证其他服务器是否可解析。下面是一组使用 `ping` 的 shell 命令示例：
 > ```
 > ping -qc 1 influxdb-meta-01
 > ping -qc 1 influxdb-meta-02
@@ -287,7 +287,7 @@ InfluxDB Cluster 需要 **至少两个 Data 节点** 才能实现高可用性和
 
 > **验证步骤**:
 >
-> 在继续安装之前，请在每台服务器上验证其他服务器是否可解析。下面是一组使用 `ping` 的 shell 命令示例：
+> 在继续安装之前，请在 Meta 和 Data 每台服务器上验证其他服务器是否可解析。下面是一组使用 `ping` 的 shell 命令示例：
 > ```
 > ping -qc 1 influxdb-data-01
 > ping -qc 1 influxdb-data-02
