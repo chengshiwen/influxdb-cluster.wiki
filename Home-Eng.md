@@ -510,21 +510,23 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 
 ## Development Plans
 
-### v1.8.10-c1.2.0
+### v1.8.11-c1.2.0
+
+- Apply important bug fixes from release [1.9](https://github.com/influxdata/influxdb/tree/1.9) to [1.11](https://github.com/influxdata/influxdb/tree/1.11)
+- Fix known and security issues to improve security and stability
+
+**Note**: Why does v1.8.11 exist?
+
+> Because [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) is the last version of 1.8 and has been out of maintenance for a long time.
+> [v1.8.11](https://github.com/chengshiwen/influxdb/tree/1.8.11) is based on [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10), and applied important bug fixes from [1.9](https://github.com/influxdata/influxdb/tree/1.9) to [1.11](https://github.com/influxdata/influxdb/tree/1.11). For details, see https://github.com/chengshiwen/influxdb/tree/1.8.11
+
+### v1.8.11-c1.3.0
 
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
 - Anti-entropy: Anti-entropy service and `influxd-ctl entropy` support
 - Role and permission
 
-### v1.9.13-c1.2.0
-
-- Upgrade upstream to [v1.9.13](https://github.com/influxdata/influxdb/tree/v1.9.13), synchronized with [InfluxDB Enterprise 1.9](https://docs.influxdata.com/enterprise_influxdb/v1.9/)
-
-### v1.10.7-c1.2.0
-
-- Upgrade upstream to [v1.10.7](https://github.com/influxdata/influxdb/tree/v1.10.7), synchronized with [InfluxDB Enterprise 1.10](https://docs.influxdata.com/enterprise_influxdb/v1.10/)
-
-### v1.11.6-c1.2.0
+### v1.11.6-c1.4.0
 
 - Upgrade upstream to [v1.11.6](https://github.com/influxdata/influxdb/tree/v1.11.6), synchronized with [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1.11/)
 
