@@ -515,10 +515,10 @@ Meta 节点:
 - 应用 [1.9](https://github.com/influxdata/influxdb/tree/1.9) 至 [1.11](https://github.com/influxdata/influxdb/tree/1.11) 版本中重要的 bug 修复补丁
 - 修复已知问题和安全问题，提升稳定性和安全性
 
-**注意**：为什么存在 v1.8.11？
+**注意**：为什么存在 [v1.8.11](https://github.com/chengshiwen/influxdb/tree/1.8.11)？
 
-> 因为 [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 是 1.8 的最后一个版本，已经长久不再维护
-> [v1.8.11](https://github.com/chengshiwen/influxdb/tree/1.8.11) 版本是在 [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 基础上，应用 [1.9](https://github.com/influxdata/influxdb/tree/1.9) 至 [1.11](https://github.com/influxdata/influxdb/tree/1.11) 版本中重要的 bug 修复补丁得到，详见 https://github.com/chengshiwen/influxdb/tree/1.8.11
+> 因为 [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 是 1.8 的最后一个版本，已经长久不再维护。
+> [v1.8.11](https://github.com/chengshiwen/influxdb/tree/1.8.11) 版本是在 [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 基础上，应用 [1.9](https://github.com/influxdata/influxdb/tree/1.9) 至 [1.11](https://github.com/influxdata/influxdb/tree/1.11) 版本中重要的 bug 修复补丁得到，commits 详见 https://github.com/chengshiwen/influxdb/compare/v1.8.10...1.8.11
 
 ### v1.8.11-c1.3.0
 
