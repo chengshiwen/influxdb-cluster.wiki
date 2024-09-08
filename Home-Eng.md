@@ -77,7 +77,7 @@ Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1
 
 Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/). Especially, look out for
 
-- [replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor)
+- [replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor-rf)
 
 ## Docker Quickstart
 
@@ -111,6 +111,7 @@ curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATA
 ```
 
 ### Insert some data
+
 ```
 curl -XPOST "http://influxdb-data-01:8086/write?db=mydb" \
 -d 'cpu,host=server01,region=uswest load=42 1434055562000000000'
@@ -133,12 +134,14 @@ curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 > `all`: return success only when all nodes return success.
 
 ### Query for the data
+
 ```
 curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
 --data-urlencode "q=SELECT * FROM cpu WHERE host='server01' AND time < now() - 1d"
 ```
 
 ### Analyze the data
+
 ```
 curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
 --data-urlencode "q=SELECT mean(load) FROM cpu WHERE region='uswest'"
@@ -164,7 +167,7 @@ We recommend installing InfluxDB Cluster using one of the [pre-built releases](h
 
 Complete the following steps to install an InfluxDB Cluster in your own environment:
 
-> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise, please refer to [Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1/install-and-deploy/production_installation/).
+> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise, please refer to [Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1/introduction/installation/).
 
 ### Meta node setup
 
@@ -273,7 +276,7 @@ InfluxDB Cluster requires **at least two data nodes** for high availability and 
 
 > **Note 1**: that there is no requirement for each data node to run on its own server. However, best practices are to deploy each data node on a dedicated server.
 >
-> **Note 2**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/)).
+> **Note 2**: InfluxDB Cluster does not function as a load balancer. You will need to configure your own load balancer to send client traffic to the data nodes on port `8086` (the default port for the [HTTP API](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/)).
 >
 > Suppose there are two servers: `influxdb-data-01` and `influxdb-data-02`.
 
@@ -409,11 +412,11 @@ Meta node:
 
 ### InfluxQL
 
-Please refer to: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/influxdb/v1.8/query_language/)
+Please refer to: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/enterprise_influxdb/v1/query_language/)
 
 ### Flux
 
-Please refer to: [Flux data scripting language](https://docs.influxdata.com/influxdb/v1.8/flux/)
+Please refer to: [Flux data scripting language](https://docs.influxdata.com/enterprise_influxdb/v1/flux/)
 
 ## HTTP Endpoint
 
@@ -421,19 +424,19 @@ Please refer to: [Flux data scripting language](https://docs.influxdata.com/infl
 
 #### /query HTTP endpoint
 
-Please refer to: [/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#query-http-endpoint)
+Please refer to: [/query HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#query-http-endpoint)
 
 #### /write HTTP endpoint
 
-Please refer to: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#write-http-endpoint)
+Please refer to: [/write HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#write-http-endpoint)
 
 #### /api/v2/query HTTP endpoint
 
-Please refer to: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
+Please refer to: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#apiv2query-http-endpoint)
 
 #### /api/v2/write HTTP endpoint
 
-Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#apiv2write-http-endpoint)
 
 ## Web UI & GUI
 

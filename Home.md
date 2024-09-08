@@ -77,7 +77,7 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 
 请参考: [术语 / Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/)。特别地，注意
 
-- [副本因子 / replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor)
+- [副本因子 / replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor-rf)
 
 ## Docker 快速开始
 
@@ -111,6 +111,7 @@ curl -XPOST "http://influxdb-data-01:8086/query" --data-urlencode "q=CREATE DATA
 ```
 
 ### 写入一些数据
+
 ```
 curl -XPOST "http://influxdb-data-01:8086/write?db=mydb" \
 -d 'cpu,host=server01,region=uswest load=42 1434055562000000000'
@@ -133,12 +134,14 @@ curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 > `all`: 仅当所有节点都返回成功时才返回成功。
 
 ### 查询数据
+
 ```
 curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
 --data-urlencode "q=SELECT * FROM cpu WHERE host='server01' AND time < now() - 1d"
 ```
 
 ### 分析数据
+
 ```
 curl -G "http://influxdb-data-02:8086/query?pretty=true" --data-urlencode "db=mydb" \
 --data-urlencode "q=SELECT mean(load) FROM cpu WHERE region='uswest'"
@@ -164,7 +167,7 @@ helm install influxdb-cluster ./influxdb-cluster
 
 完成以下步骤以在您自己的环境中安装 InfluxDB 集群：
 
-> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同，可以参考 [安装 InfluxDB Enterprise 集群 / Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1/install-and-deploy/production_installation/)。
+> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同，可以参考 [安装 InfluxDB Enterprise 集群 / Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1/introduction/installation/)。
 
 ### Meta 节点设置
 
@@ -273,7 +276,7 @@ InfluxDB Cluster 需要 **至少两个 Data 节点** 才能实现高可用性和
 
 > **注 1**：没有要求每个 Data 节点都运行在自己的服务器上。但是，最佳实践是将每个 Data 节点部署在专用服务器上。
 >
-> **注 2**：InfluxDB Cluster 不能用作负载均衡器。您需要配置自己的负载均衡器以将客户端流量发送到端口 `8086`（[HTTP API](https://docs.influxdata.com/influxdb/v1.8/tools/api/) 的默认端口）。
+> **注 2**：InfluxDB Cluster 不能用作负载均衡器。您需要配置自己的负载均衡器以将客户端流量发送到端口 `8086`（[HTTP API](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/) 的默认端口）。
 >
 > 假设有两台服务器：`influxdb-data-01` 和 `influxdb-data-02`。
 
@@ -409,11 +412,11 @@ Meta 节点:
 
 ### InfluxQL
 
-请参考: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/influxdb/v1.8/query_language/)
+请参考: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/enterprise_influxdb/v1/query_language/)
 
 ### Flux
 
-请参考: [Flux data scripting language](https://docs.influxdata.com/influxdb/v1.8/flux/)
+请参考: [Flux data scripting language](https://docs.influxdata.com/enterprise_influxdb/v1/flux/)
 
 ## HTTP 接口
 
@@ -421,19 +424,19 @@ Meta 节点:
 
 #### /query HTTP 接口
 
-请参考: [/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#query-http-endpoint)
+请参考: [/query HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#query-http-endpoint)
 
 #### /write HTTP 接口
 
-请参考: [/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#write-http-endpoint)
+请参考: [/write HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#write-http-endpoint)
 
 #### /api/v2/query HTTP 接口
 
-请参考: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2query-http-endpoint)
+请参考: [/api/v2/query HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#apiv2query-http-endpoint)
 
 #### /api/v2/write HTTP 接口
 
-请参考: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influxdb/v1.8/tools/api/#apiv2write-http-endpoint)
+请参考: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/#apiv2write-http-endpoint)
 
 ## Web UI & GUI
 
