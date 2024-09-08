@@ -33,13 +33,13 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
 
 InfluxDB Cluster 是一个开源的 **时间序列数据库**，**没有外部依赖**。它对于记录指标、事件和执行分析很有用。
 
-InfluxDB Cluster 启发于 [InfluxDB Enterprise](https://docs.influxdata.com/enterprise_influxdb/v1.8/)、[InfluxDB v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 和 [InfluxDB v0.11.1](https://github.com/influxdata/influxdb/tree/v0.11.1)，旨在替代 InfluxDB Enterprise。
+InfluxDB Cluster 启发于 [InfluxDB Enterprise](https://docs.influxdata.com/enterprise_influxdb/v1/)、[InfluxDB v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 和 [InfluxDB v0.11.1](https://github.com/influxdata/influxdb/tree/v0.11.1)，旨在替代 InfluxDB Enterprise。
 
 InfluxDB Cluster 易于维护，可以与上游 [InfluxDB 1.x](https://github.com/influxdata/influxdb/tree/master-1.x) 保持实时更新。
 
 ## 特性
 
-- 内置 [HTTP API](https://docs.influxdata.com/influxdb/latest/guides/writing_data/)，无需编写任何服务器端代码即可启动和运行。
+- 内置 [HTTP API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/write_data/)，无需编写任何服务器端代码即可启动和运行。
 - 数据可以被标记 tag，允许非常灵活的查询。
 - 类似 SQL 的查询语言。
 - 集群支持开箱即用，因此处理数据可以水平扩展以。**集群目前处于生产就绪状态**。
@@ -66,18 +66,18 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 
 ### 集群
 
-请参考: [集群 / Clustering](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/)。特别地，注意
+请参考: [集群 / Clustering](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/)。特别地，注意
 
-- [数据存储位置 / Where data lives](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#where-data-lives)
-- [最佳服务器数量 / Optimal server counts](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#optimal-server-counts)
-- [在集群中写入 / Writes in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#writes-in-a-cluster): [Shard groups](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#shard-groups), [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency), [Hinted handoff](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#hinted-handoff)
-- [在集群中查询 / Queries in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#queries-in-a-cluster)
+- [数据存储位置 / Where data lives](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#where-data-lives)
+- [最佳服务器数量 / Optimal server counts](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#optimal-server-counts)
+- [在集群中写入 / Writes in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#writes-in-a-cluster): [Shard groups](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#shard-groups), [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#write-consistency), [Hinted handoff](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#hinted-handoff)
+- [在集群中查询 / Queries in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#queries-in-a-cluster)
 
 ### 术语
 
-请参考: [术语 / Glossary](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/glossary/)。特别地，注意
+请参考: [术语 / Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/)。特别地，注意
 
-- [副本因子 / replication factor](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/glossary/#replication-factor)
+- [副本因子 / replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor)
 
 ## Docker 快速开始
 
@@ -122,7 +122,7 @@ curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 -d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
 ```
 
-> **注**: `consistency=[any,one,quorum,all]` 设置点的写一致性。如果没有指定，`consistency` 默认为 `one`。有关每个一致性选项的详细说明，请参阅 [写一致性 / Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency)。
+> **注**: `consistency=[any,one,quorum,all]` 设置点的写一致性。如果没有指定，`consistency` 默认为 `one`。有关每个一致性选项的详细说明，请参阅 [写一致性 / Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#write-consistency)。
 >
 > `any`: 一旦任何节点写入成功，或者接收节点已将数据写入其 hinted handoff 队列，就立即向客户端返回成功。
 >
@@ -164,7 +164,7 @@ helm install influxdb-cluster ./influxdb-cluster
 
 完成以下步骤以在您自己的环境中安装 InfluxDB 集群：
 
-> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同，可以参考 [安装 InfluxDB Enterprise 集群 / Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/)。
+> **注**: InfluxDB Cluster 的安装与 InfluxDB Enterprise 的安装完全相同，可以参考 [安装 InfluxDB Enterprise 集群 / Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1/install-and-deploy/production_installation/)。
 
 ### Meta 节点设置
 
@@ -258,9 +258,9 @@ Added meta node x at influxdb-meta-0x:8091
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
+> 1   influxdb-meta-01:8091  1.8.11-c1.2.0
+> 2   influxdb-meta-02:8091  1.8.11-c1.2.0
+> 3   influxdb-meta-03:8091  1.8.11-c1.2.0
 > ```
 
 ### Data 节点设置
@@ -357,15 +357,15 @@ Added data node y at influxdb-data-0x:8088
 > Data Nodes
 > ==========
 > ID  TCP Address            Version
-> 4   influxdb-data-01:8088  1.8.10-c1.1.2
-> 5   influxdb-data-02:8088  1.8.10-c1.1.2
+> 4   influxdb-data-01:8088  1.8.11-c1.2.0
+> 5   influxdb-data-02:8088  1.8.11-c1.2.0
 >
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
+> 1   influxdb-meta-01:8091  1.8.11-c1.2.0
+> 2   influxdb-meta-02:8091  1.8.11-c1.2.0
+> 3   influxdb-meta-03:8091  1.8.11-c1.2.0
 > ```
 
 ## 配置
@@ -387,8 +387,6 @@ Added data node y at influxdb-data-0x:8088
 
 Data 节点:
 ```
-[coordinator]
-  shard-reader-timeout
 [monitor]
   remote-collect-interval
 [hinted-handoff]
@@ -452,27 +450,27 @@ Meta 节点:
 
 ### 迁移 InfluxDB OSS 到 InfluxDB Cluster
 
-请参考: [迁移 InfluxDB OSS 到 InfluxDB Cluster / Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/migration/)
+请参考: [迁移 InfluxDB OSS 到 InfluxDB Cluster / Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
 
 ### 更换集群节点
 
-请参考: [更换集群节点 / Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/replacing-nodes/)
+请参考: [更换集群节点 / Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/guides/replacing-nodes/)
 
 ### 重新平衡集群
 
-请参考: [重新平衡集群 / Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/rebalance/)
+请参考: [重新平衡集群 / Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/rebalance/)
 
 ### 硬件数量评估指南
 
-请参考: [硬件数量评估指南 / Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/hardware_sizing/)
+请参考: [硬件数量评估指南 / Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1/guides/hardware_sizing/)
 
 ### 开启 HTTPS
 
-请参考: [开启 HTTPS / Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/https_setup/)
+请参考: [开启 HTTPS / Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/https_setup/)
 
 ### 管理安全
 
-请参考: [管理安全 / Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/security/)
+请参考: [管理安全 / Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/security/)
 
 ### 管理集群
 
@@ -484,31 +482,29 @@ Meta 节点:
 
 > **注意：尚不支持**
 
-请参考: [使用反熵（Anti-entropy）服务 / Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/anti-entropy/)
+请参考: [使用反熵（Anti-entropy）服务 / Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/anti-entropy/)
 
 ### 备份和还原
 
 > **注意：有限支持**，备份和还原 (`influxd-ctl backup`, `influxd-ctl restore`) 尚不支持
 
-请参考: [备份和还原 / Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/)
+请参考: [备份和还原 / Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/)
 
 > **注意：导出和导入已支持** (`influx_inspect export`, `influx -import`)
 
-请参考: [导出和导入数据 / Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/#exporting-and-importing-data)
+请参考: [导出和导入数据 / Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/#exporting-and-importing-data)
 
 ### 日志和跟踪
 
-请参考: [日志和跟踪 / Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/logs/)
+请参考: [日志和跟踪 / Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1/administration/logs/)
 
 ### 重命名主机
 
-请参考: [重命名主机 / Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
+请参考: [重命名主机 / Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/renaming/)
 
 ## 发版说明
 
 请参考: [发版说明](https://github.com/chengshiwen/influxdb-cluster/wiki/Release-Notes)
-
-## 开发计划
 
 ### v1.8.11-c1.2.0
 
@@ -520,6 +516,8 @@ Meta 节点:
 > 因为 [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 是 1.8 的最后一个版本，已经长久不再维护。
 > [v1.8.11](https://github.com/chengshiwen/influxdb/tree/1.8.11) 版本是在 [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) 基础上，应用 [1.9](https://github.com/influxdata/influxdb/tree/1.9) 至 [1.11](https://github.com/influxdata/influxdb/tree/1.11) 版本中重要的 bug 修复补丁得到，commits 详见 https://github.com/chengshiwen/influxdb/compare/v1.8.10...1.8.11
 
+## 开发计划
+
 ### v1.8.11-c1.3.0
 
 - 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
@@ -528,7 +526,7 @@ Meta 节点:
 
 ### v1.11.6-c1.4.0
 
-- 升级上游到 [v1.11.6](https://github.com/influxdata/influxdb/tree/v1.11.6)，同步 [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1.11/)
+- 升级上游到 [v1.11.6](https://github.com/influxdata/influxdb/tree/v1.11.6)，同步 [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/)
 
 ## 相关项目
 

@@ -132,7 +132,7 @@ The directory where the TSM storage engine stores WAL (write-optimized) files.
 
 Trace logging provides more verbose output around the TSM engine. Turning this on can provide more useful output for debugging TSM engine issues.
 
-Environmental variable: `INFLUXDB_DATA_TRACE_LOGGING_ENABLED`
+环境变量: `INFLUXDB_DATA_TRACE_LOGGING_ENABLED`
 
 #### `query-log-enabled = true`
 
@@ -172,7 +172,14 @@ The maximum number of concurrent full and level compactions that can run at one 
 A value of `0` (unlimited compactions) results in 50% of `runtime.GOMAXPROCS(0)` used at runtime, so when 50% of the CPUs aren’t available, compactions are limited. Any number greater than `0` limits compactions to that value.
 This setting does not apply to cache snapshotting.
 
-Environmental variable: `INFLUXDB_DATA_CACHE_MAX_CONCURRENT_COMPACTIONS`
+环境变量: `INFLUXDB_DATA_CACHE_MAX_CONCURRENT_COMPACTIONS`
+
+#### `max-concurrent-deletes = 1`
+
+The maximum number of simultaneous `DELETE` calls on a shard.
+The default is `1`, and should be left unchanged for most users.
+
+环境变量: `INFLUXDB_MAX_CONCURRENT_DELETES`
 
 #### `compact-throughput = "48m"`
 
@@ -280,8 +287,6 @@ Point 1 (`cpu v=1.0 1234`) arrives at `node1`, attempts to replicate on `node2`,
 
 #### `shard-reader-timeout = "0"`
 
-> **注意：尚不支持**
-
 The default timeout set on shard readers. The time in which a query connection must return its response after which the system returns an error.
 
 环境变量: `INFLUXDB_COORDINATOR_SHARD_READER_TIMEOUT`
@@ -338,6 +343,12 @@ Setting the value to `0` disables the slow query logging.
 
 环境变量: `INFLUXDB_COORDINATOR_LOG_QUERIES_AFTER`
 
+#### `log-timedout-queries = false`
+
+Set to `true` to log queries that are killed due to exceeding the `query-timeout`. The default setting (`false`) will not log timedout queries.
+
+环境变量: `INFLUXDB_COORDINATOR_LOG_TIMEDOUT_QUERIES`
+
 #### `max-select-point = 0`
 
 The maximum number of points a SELECT statement can process.
@@ -357,6 +368,12 @@ The maximum number of group by time buckets a SELECT can create.
 A value of `0` will make the maximum number of buckets unlimited.
 
 环境变量: `INFLUXDB_COORDINATOR_MAX_SELECT_BUCKETS`
+
+#### `termination-query-log = false`
+
+Set to `true` to print all running queries to the log when a data node process receives a `SIGTERM` (for example, a k8s process exceeds the container memory limit or the process is terminated).
+
+环境变量: `INFLUXDB_COORDINATOR_TERMINATION_QUERY_LOG`
 
 ## Hinted Handoff 设置
 
@@ -657,6 +674,13 @@ Determines whether the `/pprof` endpoint is enabled.
 This endpoint is used for troubleshooting and monitoring.
 
 环境变量: `INFLUXDB_HTTP_PPROF_ENABLED`
+
+#### `prom-read-auth-enabled = false`
+
+Enables authentication on prometheus remote read api. This setting has no
+effect if `auth-enabled` is set to false.
+
+环境变量: `INFLUXDB_PROM_READ_AUTH_ENABLED`
 
 #### `https-enabled = false`
 

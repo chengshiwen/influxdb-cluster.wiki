@@ -33,13 +33,13 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
 
 InfluxDB Cluster is an open source **time series database** with **no external dependencies**. It's useful for recording metrics, events, and performing analytics.
 
-InfluxDB Cluster is inspired by [InfluxDB Enterprise](https://docs.influxdata.com/enterprise_influxdb/v1.8/), [InfluxDB v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) and [InfluxDB v0.11.1](https://github.com/influxdata/influxdb/tree/v0.11.1), aiming to replace InfluxDB Enterprise.
+InfluxDB Cluster is inspired by [InfluxDB Enterprise](https://docs.influxdata.com/enterprise_influxdb/v1/), [InfluxDB v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) and [InfluxDB v0.11.1](https://github.com/influxdata/influxdb/tree/v0.11.1), aiming to replace InfluxDB Enterprise.
 
 InfluxDB Cluster is easy to maintain, and can be updated in real time with upstream [InfluxDB 1.x](https://github.com/influxdata/influxdb/tree/master-1.x).
 
 ## Features
 
-- Built-in [HTTP API](https://docs.influxdata.com/influxdb/latest/guides/writing_data/) so you don't have to write any server side code to get up and running.
+- Built-in [HTTP API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/write_data/) so you don't have to write any server side code to get up and running.
 - Data can be tagged, allowing very flexible querying.
 - SQL-like query language.
 - Clustering is supported out of the box, so that you can scale horizontally to handle your data. **Clustering is currently in production state.**
@@ -66,18 +66,18 @@ Within a cluster, all meta nodes must communicate with all other meta nodes. All
 
 ### Clustering
 
-Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/). Especially, look out for
+Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/). Especially, look out for
 
-- [Where data lives](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#where-data-lives)
-- [Optimal server counts](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#optimal-server-counts)
-- [Writes in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#writes-in-a-cluster): [Shard groups](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#shard-groups), [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency), [Hinted handoff](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#hinted-handoff)
-- [Queries in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#queries-in-a-cluster)
+- [Where data lives](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#where-data-lives)
+- [Optimal server counts](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#optimal-server-counts)
+- [Writes in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#writes-in-a-cluster): [Shard groups](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#shard-groups), [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#write-consistency), [Hinted handoff](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#hinted-handoff)
+- [Queries in a cluster](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#queries-in-a-cluster)
 
 ### Glossary
 
-Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/glossary/). Especially, look out for
+Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/). Especially, look out for
 
-- [replication factor](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/glossary/#replication-factor)
+- [replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor)
 
 ## Docker Quickstart
 
@@ -122,7 +122,7 @@ curl -XPOST "http://influxdb-data-02:8086/write?db=mydb&consistency=quorum" \
 -d 'cpu,host=server03,region=useast load=15.4 1434055562000000000'
 ```
 
-> **Note**: `consistency=[any,one,quorum,all]` sets the write consistency for the point. `consistency` is `one` if you do not specify consistency. See the [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1.8/concepts/clustering/#write-consistency) for detailed descriptions of each consistency option.
+> **Note**: `consistency=[any,one,quorum,all]` sets the write consistency for the point. `consistency` is `one` if you do not specify consistency. See the [Write consistency](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/clustering/#write-consistency) for detailed descriptions of each consistency option.
 >
 > `any`: return success to the client as soon as any node has responded with a write success, or the receiving node has written the data to its hinted handoff queue.
 >
@@ -164,7 +164,7 @@ We recommend installing InfluxDB Cluster using one of the [pre-built releases](h
 
 Complete the following steps to install an InfluxDB Cluster in your own environment:
 
-> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise, please refer to [Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/install-and-deploy/production_installation/).
+> **Note**: The installation of InfluxDB Cluster is exactly the same as that of InfluxDB Enterprise, please refer to [Install an InfluxDB Enterprise cluster](https://docs.influxdata.com/enterprise_influxdb/v1/install-and-deploy/production_installation/).
 
 ### Meta node setup
 
@@ -258,9 +258,9 @@ Added meta node x at influxdb-meta-0x:8091
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
+> 1   influxdb-meta-01:8091  1.8.11-c1.2.0
+> 2   influxdb-meta-02:8091  1.8.11-c1.2.0
+> 3   influxdb-meta-03:8091  1.8.11-c1.2.0
 > ```
 
 ### Data node setup
@@ -357,15 +357,15 @@ Added data node y at influxdb-data-0x:8088
 > Data Nodes
 > ==========
 > ID  TCP Address            Version
-> 4   influxdb-data-01:8088  1.8.10-c1.1.2
-> 5   influxdb-data-02:8088  1.8.10-c1.1.2
+> 4   influxdb-data-01:8088  1.8.11-c1.2.0
+> 5   influxdb-data-02:8088  1.8.11-c1.2.0
 >
 > Meta Nodes
 > ==========
 > ID  TCP Address            Version
-> 1   influxdb-meta-01:8091  1.8.10-c1.1.2
-> 2   influxdb-meta-02:8091  1.8.10-c1.1.2
-> 3   influxdb-meta-03:8091  1.8.10-c1.1.2
+> 1   influxdb-meta-01:8091  1.8.11-c1.2.0
+> 2   influxdb-meta-02:8091  1.8.11-c1.2.0
+> 3   influxdb-meta-03:8091  1.8.11-c1.2.0
 > ```
 
 ## Configuration
@@ -374,9 +374,9 @@ Added data node y at influxdb-data-0x:8088
 
 Please refer to
 
-- [Configure InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/configuration/)
-- [Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-data-nodes/)
-- [Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/config-meta-nodes/)
+- [Configure InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configuration/)
+- [Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/config-data-nodes/)
+- [Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/config-meta-nodes/)
 
 > **Note**: The configuration of InfluxDB Cluster is almost the same as that of InfluxDB Enterprise,
 > The only difference is that InfluxDB Cluster uses `[coordinator]` setting, while InfluxDB Enterprise uses `[cluster]`.
@@ -387,8 +387,6 @@ Compared with InfluxDB Enterprise, the following configuration settings are not 
 
 Data node:
 ```
-[coordinator]
-  shard-reader-timeout
 [monitor]
   remote-collect-interval
 [hinted-handoff]
@@ -452,63 +450,61 @@ Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/influ
 
 ### Migrate InfluxDB OSS to InfluxDB Cluster
 
-Please refer to: [Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/migration/)
+Please refer to: [Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
 
 ### Replace cluster nodes
 
-Please refer to: [Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/replacing-nodes/)
+Please refer to: [Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/guides/replacing-nodes/)
 
 ### Rebalance clusters
 
-Please refer to: [Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/rebalance/)
+Please refer to: [Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/rebalance/)
 
 ### Hardware sizing guidelines
 
-Please refer to: [Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/hardware_sizing/)
+Please refer to: [Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1/guides/hardware_sizing/)
 
 ### Enable HTTPS
 
-Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/guides/https_setup/)
+Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/https_setup/)
 
 ### Manage security
 
-Please refer to: [Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/security/)
+Please refer to: [Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/security/)
 
 ### Manage clusters
 
 > **Note: Limited support**, `influxd-ctl` already supports 13 commands, the remaining 6 commands `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `entropy`, `ldap` are not yet supported
 
-Please refer to: [Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/cluster-commands/)
+Please refer to: [Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/cluster-commands/)
 
 ### Use Anti-entropy service
 
 > **Note: Not yet supported**
 
-Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/anti-entropy/)
+Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/anti-entropy/)
 
 ### Back up and restore
 
 > **Note: Limited support**, backup and restore (`influxd-ctl backup`, `influxd-ctl restore`) not yet supported
 
-Please refer to: [Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/)
+Please refer to: [Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/)
 
 > **Note: Export and import supported** (`influx_inspect export`, `influx -import`)
 
-Please refer to: [Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/backup-and-restore/#exporting-and-importing-data)
+Please refer to: [Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/#exporting-and-importing-data)
 
 ### Log and trace
 
-Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/logs/)
+Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1/administration/logs/)
 
 ### Rename hosts
 
-Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1.8/administration/renaming/)
+Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/renaming/)
 
 ## Release Notes
 
 Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/influxdb-cluster/releases)
-
-## Development Plans
 
 ### v1.8.11-c1.2.0
 
@@ -520,6 +516,8 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 > Because [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10) is the last version of 1.8 and has been out of maintenance for a long time.
 > [v1.8.11](https://github.com/chengshiwen/influxdb/tree/1.8.11) is based on [v1.8.10](https://github.com/influxdata/influxdb/tree/v1.8.10), and applied important bug fixes from [1.9](https://github.com/influxdata/influxdb/tree/1.9) to [1.11](https://github.com/influxdata/influxdb/tree/1.11). For details of the commits, see https://github.com/chengshiwen/influxdb/compare/v1.8.10...1.8.11
 
+## Development Plans
+
 ### v1.8.11-c1.3.0
 
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
@@ -528,7 +526,7 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 
 ### v1.11.6-c1.4.0
 
-- Upgrade upstream to [v1.11.6](https://github.com/influxdata/influxdb/tree/v1.11.6), synchronized with [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1.11/)
+- Upgrade upstream to [v1.11.6](https://github.com/influxdata/influxdb/tree/v1.11.6), synchronized with [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/)
 
 ## Related Projects
 
