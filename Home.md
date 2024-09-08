@@ -9,6 +9,8 @@
 
 InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterprise 的开源替代方案
 
+🎉🎉InfluxDB Cluster 现在已成为华为云官方推荐的解决方案，详见 [华为云快速搭建高可用InfluxDB集群](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) 和 [华为云解决方案文档](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
+
 ## 目录
 
 - [目录](#目录)
@@ -78,6 +80,13 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 请参考: [术语 / Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/)。特别地，注意
 
 - [副本因子 / replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor-rf)
+
+### Design & Layout
+
+Please refer to:
+
+- [InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
+- [InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
 
 ## Docker 快速开始
 
@@ -449,19 +458,21 @@ Meta 节点:
 
 - [InfluxDB Studio](https://github.com/CymaticLabs/InfluxDBStudio): InfluxDB Studio 是 InfluxDB 时序数据库的桌面 UI 管理工具
 
-## 管理指南
+## 基本指南
 
 ### 迁移 InfluxDB OSS 到 InfluxDB Cluster
 
-请参考: [迁移 InfluxDB OSS 到 InfluxDB Cluster / Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
+请参考: [迁移 InfluxDB OSS 到 InfluxDB Cluster / Migrate InfluxDB OSS instances to InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
+
+## 管理指南
 
 ### 更换集群节点
 
-请参考: [更换集群节点 / Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/guides/replacing-nodes/)
+请参考: [更换集群节点 / Replace InfluxDB Cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/guides/replacing-nodes/)
 
 ### 重新平衡集群
 
-请参考: [重新平衡集群 / Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/rebalance/)
+请参考: [重新平衡集群 / Rebalance InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/rebalance/)
 
 ### 硬件数量评估指南
 
@@ -491,7 +502,7 @@ Meta 节点:
 
 > **注意：有限支持**，备份和还原 (`influxd-ctl backup`, `influxd-ctl restore`) 尚不支持
 
-请参考: [备份和还原 / Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/)
+请参考: [备份和还原 / Back up and restore InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/)
 
 > **注意：导出和导入已支持** (`influx_inspect export`, `influx -import`)
 

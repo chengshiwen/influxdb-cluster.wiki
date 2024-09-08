@@ -9,6 +9,8 @@
 
 InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source Alternative to InfluxDB Enterprise
 
+🎉🎉InfluxDB Cluster has now become an officially recommended solution by Huawei Cloud, please refer to [Huawei Cloud Highly Available InfluxDB-Cluster Solution](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) and [Huawei Cloud Solution Documentation](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf).
+
 ## TOC
 
 - [TOC](#TOC)
@@ -21,9 +23,12 @@ InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source 
   - [Installation](#installation)
   - [Configuration](#configuration)
   - [Query](#query)
+  - [Write](#write)
   - [HTTP Endpoint](#http-endpoint)
   - [Web UI & GUI](#web-ui--gui)
+  - [Basic Guides](#basic-guides)
   - [Administration Guides](#administration-guides)
+  - [Troubleshoot](#troubleshoot)
   - [Release Notes](#release-notes)
   - [Development Plans](#development-plans)
   - [Related Projects](#related-projects)
@@ -78,6 +83,13 @@ Please refer to: [Clustering](https://docs.influxdata.com/enterprise_influxdb/v1
 Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/). Especially, look out for
 
 - [replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor-rf)
+
+### Design & Layout
+
+Please refer to:
+
+- [InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
+- [InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
 
 ## Docker Quickstart
 
@@ -377,7 +389,7 @@ Added data node y at influxdb-data-0x:8088
 
 Please refer to
 
-- [Configure InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configuration/)
+- [Configure InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configuration/)
 - [Configure InfluxDB Cluster data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/config-data-nodes/)
 - [Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/config-meta-nodes/)
 
@@ -418,6 +430,10 @@ Please refer to: [Influx Query Language (InfluxQL)](https://docs.influxdata.com/
 
 Please refer to: [Flux data scripting language](https://docs.influxdata.com/enterprise_influxdb/v1/flux/)
 
+## Write
+
+Please refer to: [Write line protocols in InfluxDB](https://docs.influxdata.com/enterprise_influxdb/v1/write_protocols/)
+
 ## HTTP Endpoint
 
 ### Data Node HTTP Endpoint
@@ -449,61 +465,117 @@ Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/enter
 
 - [InfluxDB Studio](https://github.com/CymaticLabs/InfluxDBStudio): InfluxDB Studio is a desktop UI management tool for the InfluxDB time series database
 
-## Administration Guides
+## Basic Guides
 
 ### Migrate InfluxDB OSS to InfluxDB Cluster
 
-Please refer to: [Migrate InfluxDB OSS instances to InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
+Please refer to: [Migrate InfluxDB OSS instances to InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
 
-### Replace cluster nodes
+### Write data with the InfluxDB API
 
-Please refer to: [Replace InfluxDB Cluster cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/guides/replacing-nodes/)
+Please refer to: [Write data with the InfluxDB API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/write_data/)
 
-### Rebalance clusters
+### Query data with the InfluxDB API
 
-Please refer to: [Rebalance InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/guides/rebalance/)
+Please refer to: [Query data with the InfluxDB API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/query_data/)
+
+### Authenticate requests to InfluxDB Cluster
+
+Please refer to: [Authenticate requests to InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/authenticate/)
+
+### Downsample and retain data
+
+Please refer to: [Downsample and retain data](https://docs.influxdata.com/enterprise_influxdb/v1/guides/downsample_and_retain/)
 
 ### Hardware sizing guidelines
 
 Please refer to: [Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1/guides/hardware_sizing/)
 
-### Enable HTTPS
+### Calculate percentages in a query
 
-Please refer to: [Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/https_setup/)
+Please refer to: [Calculate percentages in a query](https://docs.influxdata.com/enterprise_influxdb/v1/guides/calculate_percentages/)
 
-### Manage security
+## Administration Guides
 
-Please refer to: [Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/security/)
+### Configure authentication
+
+Please refer to: [Configure authentication](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/security/authentication/)
+
+### Configure HTTPS over TLS
+
+Please refer to: [Configure HTTPS over TLS](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/security/enable_tls/)
+
+### Configure TCP and UDP ports
+
+Please refer to: [Configure TCP and UDP ports used in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/ports/)
 
 ### Manage clusters
 
 > **Note: Limited support**, `influxd-ctl` already supports 13 commands, the remaining 6 commands `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `entropy`, `ldap` are not yet supported
 
-Please refer to: [Manage InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/cluster-commands/)
+Please refer to: [Manage InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/clusters/)
+
+### Replace nodes
+
+Please refer to: [Replace InfluxDB Cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/clusters/replacing-nodes/)
+
+### Rebalance clusters
+
+Please refer to: [Rebalance InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/clusters/rebalance/)
+
+### Manage users and permissions
+
+Please refer to: [Manage users and permissions](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/users-and-permissions/)
+
+### Manage subscriptions
+
+Please refer to: [Manage subscriptions in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/subscription-management/)
+
+### Rename hosts
+
+Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/renaming/)
 
 ### Use Anti-entropy service
 
 > **Note: Not yet supported**
 
-Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/anti-entropy/)
+Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/anti-entropy/)
 
 ### Back up and restore
 
 > **Note: Limited support**, backup and restore (`influxd-ctl backup`, `influxd-ctl restore`) not yet supported
 
-Please refer to: [Back up and restore InfluxDB Cluster clusters](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/)
+Please refer to: [Back up and restore InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/)
 
 > **Note: Export and import supported** (`influx_inspect export`, `influx -import`)
 
 Please refer to: [Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/#exporting-and-importing-data)
 
+### Upgrade
+
+Please refer to: [Upgrade InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/upgrading/)
+
 ### Log and trace
 
-Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1/administration/logs/)
+Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/logs/)
 
-### Rename hosts
+### Diagnostics
 
-Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/renaming/)
+Please refer to: [Use InfluxQL for diagnostics](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/diagnostics/)
+
+### Tools
+
+Please refer to: [InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/)
+
+- [influx - InfluxDB command line interface](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/)
+- [influxd - InfluxDB daemon](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/)
+- [influxd-ctl CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/)
+- [InfluxDB API reference](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/)
+- [Influx Inspect disk utility](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/)
+
+## Troubleshoot
+
+Please refer to: [Troubleshoot InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/troubleshooting/)
 
 ## Release Notes
 
