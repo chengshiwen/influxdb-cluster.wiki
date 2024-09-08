@@ -9,7 +9,7 @@
 
 InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterprise 的开源替代方案
 
-🎉🎉InfluxDB Cluster 现在已成为华为云官方推荐的解决方案，详见 [华为云快速搭建高可用InfluxDB集群](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) 和 [华为云解决方案文档](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
+🎉🎉 InfluxDB Cluster 现在已成为华为云官方推荐的解决方案，请参考 [华为云快速搭建高可用InfluxDB集群](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) 和 [华为云解决方案文档](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
 
 ## 目录
 
@@ -23,9 +23,12 @@ InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterpr
   - [安装](#安装)
   - [配置](#配置)
   - [查询](#查询)
+  - [写入](#写入)
   - [HTTP 接口](#http-接口)
   - [Web UI & GUI](#web-ui--gui)
+  - [基本指南](#基本指南)
   - [管理指南](#管理指南)
+  - [疑难解答](#疑难解答)
   - [发版说明](#发版说明)
   - [开发计划](#开发计划)
   - [相关项目](#相关项目)
@@ -81,12 +84,12 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 
 - [副本因子 / replication factor](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#replication-factor-rf)
 
-### Design & Layout
+### 设计 & 布局
 
-Please refer to:
+请参考:
 
-- [InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
-- [InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
+- [InfluxDB 设计见解和权衡 / InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
+- [InfluxDB 文件系统布局 / InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
 
 ## Docker 快速开始
 
@@ -427,6 +430,10 @@ Meta 节点:
 
 请参考: [Flux data scripting language](https://docs.influxdata.com/enterprise_influxdb/v1/flux/)
 
+## 写入
+
+请参考: [Write line protocols in InfluxDB](https://docs.influxdata.com/enterprise_influxdb/v1/write_protocols/)
+
 ## HTTP 接口
 
 ### Data 节点 HTTP 接口
@@ -464,27 +471,43 @@ Meta 节点:
 
 请参考: [迁移 InfluxDB OSS 到 InfluxDB Cluster / Migrate InfluxDB OSS instances to InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/migration/)
 
-## 管理指南
+### 使用 InfluxDB API 写入数据
 
-### 更换集群节点
+请参考: [使用 InfluxDB API 写入数据 / Write data with the InfluxDB API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/write_data/)
 
-请参考: [更换集群节点 / Replace InfluxDB Cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/guides/replacing-nodes/)
+### 使用 InfluxDB API 查询数据
 
-### 重新平衡集群
+请参考: [使用 InfluxDB API 查询数据 / Query data with the InfluxDB API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/query_data/)
 
-请参考: [重新平衡集群 / Rebalance InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/rebalance/)
+### 对 InfluxDB 集群的请求进行身份验证
+
+请参考: [对 InfluxDB 集群的请求进行身份验证 / Authenticate requests to InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/authenticate/)
+
+### 降采样及保留数据
+
+请参考: [降采样及保留数据 / Downsample and retain data](https://docs.influxdata.com/enterprise_influxdb/v1/guides/downsample_and_retain/)
 
 ### 硬件数量评估指南
 
 请参考: [硬件数量评估指南 / Hardware sizing guidelines](https://docs.influxdata.com/enterprise_influxdb/v1/guides/hardware_sizing/)
 
-### 开启 HTTPS
+### 计算查询中的百分比
 
-请参考: [开启 HTTPS / Enable HTTPS for InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/guides/https_setup/)
+请参考: [计算查询中的百分比 / Calculate percentages in a query](https://docs.influxdata.com/enterprise_influxdb/v1/guides/calculate_percentages/)
 
-### 管理安全
+## 管理指南
 
-请参考: [管理安全 / Manage security in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/security/)
+### 配置认证
+
+请参考: [配置认证 / Configure authentication](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/security/authentication/)
+
+### 配置 HTTPS/TLS
+
+请参考: [配置 HTTPS/TLS / Configure HTTPS over TLS](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/security/enable_tls/)
+
+### 配置 TCP 和 UDP 端口
+
+请参考: [配置 TCP 和 UDP 端口 / Configure TCP and UDP ports used in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/ports/)
 
 ### 管理集群
 
@@ -492,11 +515,33 @@ Meta 节点:
 
 请参考: [管理集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters)
 
+### 更换节点
+
+请参考: [更换节点 / Replace InfluxDB Cluster meta nodes and data nodes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/clusters/replacing-nodes/)
+
+### 重新平衡集群
+
+请参考: [重新平衡集群 / Rebalance InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/clusters/rebalance/)
+
+### 管理用户和权限
+
+> **注意：尚不支持**
+
+请参考: [管理用户和权限 Manage users and permissions](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/users-and-permissions/)
+
+### 管理订阅
+
+请参考: [管理订阅 / Manage subscriptions in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/subscription-management/)
+
+### 重命名主机
+
+请参考: [重命名主机 / Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/renaming/)
+
 ### 使用反熵（Anti-entropy）服务
 
 > **注意：尚不支持**
 
-请参考: [使用反熵（Anti-entropy）服务 / Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/anti-entropy/)
+请参考: [使用反熵（Anti-entropy）服务 / Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/anti-entropy/)
 
 ### 备份和还原
 
@@ -508,13 +553,31 @@ Meta 节点:
 
 请参考: [导出和导入数据 / Exporting and importing data](https://docs.influxdata.com/enterprise_influxdb/v1/administration/backup-and-restore/#exporting-and-importing-data)
 
+### 升级
+
+请参考: [升级集群 / Upgrade InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/upgrading/)
+
 ### 日志和跟踪
 
 请参考: [日志和跟踪 / Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1/administration/logs/)
 
-### 重命名主机
+### 工具
 
-请参考: [重命名主机 / Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/renaming/)
+请参考: [工具 / InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/)
+
+- [influx - InfluxDB command line interface](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/)
+- [influxd - InfluxDB daemon](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/)
+- [influxd-ctl CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/)
+- [InfluxDB API reference](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/)
+- [Influx Inspect disk utility](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/)
+
+### 诊断
+
+请参考: [诊断 / Use InfluxQL for diagnostics](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/diagnostics/)
+
+## 疑难解答
+
+请参考: [疑难解答 / Troubleshoot InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/troubleshooting/)
 
 ## 发版说明
 

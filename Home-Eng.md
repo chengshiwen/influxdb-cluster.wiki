@@ -9,7 +9,7 @@
 
 InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source Alternative to InfluxDB Enterprise
 
-🎉🎉InfluxDB Cluster has now become an officially recommended solution by Huawei Cloud, please refer to [Huawei Cloud Highly Available InfluxDB-Cluster Solution](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) and [Huawei Cloud Solution Documentation](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf).
+🎉🎉 InfluxDB Cluster has now become an officially recommended solution by Huawei Cloud, please refer to [Huawei Cloud Highly Available InfluxDB-Cluster Solution](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) and [Huawei Cloud Solution Documentation](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
 
 ## TOC
 
@@ -525,6 +525,8 @@ Please refer to: [Rebalance InfluxDB Cluster](https://docs.influxdata.com/enterp
 
 ### Manage users and permissions
 
+> **Note: Not yet supported**
+
 Please refer to: [Manage users and permissions](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/users-and-permissions/)
 
 ### Manage subscriptions
@@ -541,7 +543,7 @@ Please refer to: [Rename hosts in InfluxDB Cluster](https://docs.influxdata.com/
 
 Please refer to: [Use Anti-Entropy service in InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/configure/anti-entropy/)
 
-### Back up and restore
+### Backup and restore
 
 > **Note: Limited support**, backup and restore (`influxd-ctl backup`, `influxd-ctl restore`) not yet supported
 
@@ -559,10 +561,6 @@ Please refer to: [Upgrade InfluxDB Cluster](https://docs.influxdata.com/enterpri
 
 Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/logs/)
 
-### Diagnostics
-
-Please refer to: [Use InfluxQL for diagnostics](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/diagnostics/)
-
 ### Tools
 
 Please refer to: [InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/)
@@ -572,6 +570,10 @@ Please refer to: [InfluxDB Cluster tools](https://docs.influxdata.com/enterprise
 - [influxd-ctl CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/)
 - [InfluxDB API reference](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/)
 - [Influx Inspect disk utility](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/)
+
+### Diagnostics
+
+Please refer to: [Use InfluxQL for diagnostics](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/diagnostics/)
 
 ## Troubleshoot
 
