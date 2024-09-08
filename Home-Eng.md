@@ -9,7 +9,7 @@
 
 InfluxDB Cluster - An Open-Source Distributed Time Series Database, Open Source Alternative to InfluxDB Enterprise
 
-🎉🎉 InfluxDB Cluster has now become an officially recommended solution by Huawei Cloud, please refer to [Huawei Cloud Highly Available InfluxDB-Cluster Solution](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) and [Huawei Cloud Solution Documentation](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
+🎉🎉 InfluxDB Cluster has now become an officially recommended solution by Huawei Cloud, please refer to [Huawei Cloud Highly Available InfluxDB-Cluster Solution](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) and [Huawei Cloud HAIC Solution Documentation](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
 
 ## TOC
 
@@ -563,13 +563,7 @@ Please refer to: [Log and trace InfluxDB Cluster operations](https://docs.influx
 
 ### Tools
 
-Please refer to: [InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/)
-
-- [influx - InfluxDB command line interface](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/)
-- [influxd - InfluxDB daemon](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/)
-- [influxd-ctl CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/)
-- [InfluxDB API reference](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/)
-- [Influx Inspect disk utility](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/)
+Please refer to: [InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/) ([influx](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/), [influxd](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/), [influxd-ctl](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/), [influx_inspect](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/))
 
 ### Diagnostics
 

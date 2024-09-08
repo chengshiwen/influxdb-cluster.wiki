@@ -9,7 +9,7 @@
 
 InfluxDB Cluster - 一个开源分布式时间序列数据库，InfluxDB Enterprise 的开源替代方案
 
-🎉🎉 InfluxDB Cluster 现在已成为华为云官方推荐的解决方案，请参考 [华为云快速搭建高可用InfluxDB集群](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) 和 [华为云解决方案文档](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
+🎉🎉 InfluxDB Cluster 现在已成为华为云官方推荐的解决方案，请参考 [华为云快速搭建高可用InfluxDB集群](https://www.huaweicloud.com/solution/implementations/ha-influxdb-cluster.html) 和 [华为云 HAIC 解决方案文档](https://support.huaweicloud.com/haic-ctf/ctf-haic.pdf)
 
 ## 目录
 
@@ -527,7 +527,7 @@ Meta 节点:
 
 > **注意：尚不支持**
 
-请参考: [管理用户和权限 Manage users and permissions](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/users-and-permissions/)
+请参考: [管理用户和权限 / Manage users and permissions](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/users-and-permissions/)
 
 ### 管理订阅
 
@@ -563,14 +563,7 @@ Meta 节点:
 
 ### 工具
 
-请参考: [工具 / InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/)
-
-- [influx - InfluxDB command line interface](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/)
-- [influxd - InfluxDB daemon](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/)
-- [influxd-ctl CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/)
-- [InfluxDB API reference](https://docs.influxdata.com/enterprise_influxdb/v1/tools/api/)
-- [Influx Inspect disk utility](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/)
-
+请参考: [工具 / InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/) ([influx](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/), [influxd](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/), [influxd-ctl](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/), [influx_inspect](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/))
 ### 诊断
 
 请参考: [诊断 / Use InfluxQL for diagnostics](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/diagnostics/)
