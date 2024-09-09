@@ -88,8 +88,8 @@ Please refer to: [Glossary](https://docs.influxdata.com/enterprise_influxdb/v1/c
 
 Please refer to:
 
-- [InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
-- [InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
+- [InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/)
+- [InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/)
 
 ## Docker Quickstart
 
@@ -394,11 +394,11 @@ Please refer to
 - [Configure InfluxDB Cluster meta modes](https://docs.influxdata.com/enterprise_influxdb/v1/administration/config-meta-nodes/)
 
 > **Note**: The configuration of InfluxDB Cluster is almost the same as that of InfluxDB Enterprise,
-> The only difference is that InfluxDB Cluster uses `[coordinator]` setting, while InfluxDB Enterprise uses `[cluster]`.
+> The only difference is that InfluxDB Cluster uses `[coordinator]` setting, while InfluxDB Enterprise uses `[cluster]`
 
 ### Unsupported Settings
 
-Compared with InfluxDB Enterprise, the following configuration settings are not currently supported, and will be gradually supported in the future.
+Compared with InfluxDB Enterprise, the following configuration settings are not currently supported, and will be gradually supported in the future
 
 Data node:
 ```

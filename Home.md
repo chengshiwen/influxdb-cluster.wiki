@@ -88,8 +88,8 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 
 请参考:
 
-- [InfluxDB 设计理念和权衡 / InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
-- [InfluxDB 文件系统布局 / InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
+- [InfluxDB 设计理念和权衡 / InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/)
+- [InfluxDB 文件系统布局 / InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/)
 
 ## Docker 快速开始
 
@@ -394,11 +394,11 @@ Added data node y at influxdb-data-0x:8088
 - [配置 InfluxDB 集群 Meta 节点](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Meta-Nodes)
 
 > **注**: InfluxDB Cluster 的配置项几乎和 InfluxDB Enterprise 完全一样,
-> 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`。
+> 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`
 
 ### 尚未支持的配置项
 
-相比于 InfluxDB Enterprise，下列配置项目前尚未支持，未来将逐渐得到支持。
+相比于 InfluxDB Enterprise，下列配置项目前尚未支持，未来将逐渐得到支持
 
 Data 节点:
 ```
