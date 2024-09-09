@@ -11,8 +11,8 @@
 
 InfluxDB Cluster 包括两个用于与集群交互和管理的实用工具
 
-- `influxd-ctl` 工具提供用于管理 InfluxDB Cluster 集群的命令，`influxd-ctl` 可用于所有 Meta 节点。
-- `influx` 工具用于与数据交互和管理数据，`influx` 可用于所有 Data 节点，更多信息请参考官方文档 [Using influx](https://docs.influxdata.com/influxdb/v1.8/tools/shell/)
+- `influxd-ctl` 工具提供用于管理 InfluxDB Cluster 集群的命令，`influxd-ctl` 可用于所有 Meta 节点，更多信息请参考官方文档 [influxd-ctl CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/)
+- `influx` 工具用于与数据交互和管理数据，`influx` 可用于所有 Data 节点，更多信息请参考官方文档 [influx CLI](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/)
 
 以下仅介绍 `influxd-ctl` 集群管理实用工具：
 

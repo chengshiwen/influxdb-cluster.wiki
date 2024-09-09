@@ -96,7 +96,7 @@ The shared secret used by the internal API for JWT authentication between Influx
 
 #### `retention-autocreate = true`
 
-Automatically creates a default [retention policy](https://docs.influxdata.com/influxdb/v1.8/concepts/glossary/#retention-policy-rp) (RP) when the system creates a database. The default RP (`autogen`) has an infinite duration, a shard group duration of seven days, and a replication factor set to the number of data nodes in the cluster. The system targets the `autogen` RP when a write or query does not specify an RP. Set this option to `false` to prevent the system from creating the `autogen` RP when the system creates a database.
+Automatically creates a default [retention policy](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#retention-policy-rp) (RP) when the system creates a database. The default RP (`autogen`) has an infinite duration, a shard group duration of seven days, and a replication factor set to the number of data nodes in the cluster. The system targets the `autogen` RP when a write or query does not specify an RP. Set this option to `false` to prevent the system from creating the `autogen` RP when the system creates a database.
 
 > **注意**: 此设置已无实际作用，它将在未来的版本中删除。要禁用保留策略自动创建，请在 Meta 节点配置文件中设置 [`retention-autocreate`](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Meta-Nodes#retention-autocreate--true) 为 `false`。
 
@@ -114,7 +114,7 @@ Whether log messages are printed for the meta service.
 
 Controls where the actual shard data for InfluxDB lives and how it is compacted from the WAL. “dir” may need to be changed to a suitable place for your system. The defaults should work for most systems.
 
-For InfluxDB OSS, see the [OSS documentation](https://docs.influxdata.com/influxdb/v1.8/administration/config/#data-settings).
+For InfluxDB OSS, see the [OSS documentation](https://docs.influxdata.com/influxdb/v1/administration/config/#data-settings).
 
 #### `dir = "/var/lib/influxdb/data"`
 
@@ -209,7 +209,7 @@ The type of shard index to use for new shards. The default (`inmem`) is to use a
 
 #### `max-series-per-database = 1000000`
 
-The maximum number of [series](https://docs.influxdata.com/influxdb/v1.8/concepts/glossary/#series) allowed per database before writes are dropped. The default setting is `1000000` (one million). Change the setting to `0` to allow an unlimited number of series per database.
+The maximum number of [series](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#series) allowed per database before writes are dropped. The default setting is `1000000` (one million). Change the setting to `0` to allow an unlimited number of series per database.
 
 If a point causes the number of series in a database to exceed `max-series-per-database`, InfluxDB will not write the point, and it returns a `500` with the following error:
 
@@ -223,7 +223,7 @@ If a point causes the number of series in a database to exceed `max-series-per-d
 
 #### `max-values-per-tag = 100000`
 
-The maximum number of [tag values](https://docs.influxdata.com/influxdb/v1.8/concepts/glossary/#tag-value) allowed per [tag key](https://docs.influxdata.com/influxdb/v1.8/concepts/glossary/#tag-key). The default value is `100000` (one hundred thousand). Change the setting to `0` to allow an unlimited number of tag values per tag key. If a tag value causes the number of tag values of a tag key to exceed `max-values-per-tag`, then InfluxDB will not write the point, and it returns a `partial write` error.
+The maximum number of [tag values](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#tag-value) allowed per [tag key](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/glossary/#tag-key). The default value is `100000` (one hundred thousand). Change the setting to `0` to allow an unlimited number of tag values per tag key. If a tag value causes the number of tag values of a tag key to exceed `max-values-per-tag`, then InfluxDB will not write the point, and it returns a `partial write` error.
 
 Any existing tag keys with tag values that exceed `max-values-per-tag` will continue to accept writes, but writes that create a new tag value will fail.
 
@@ -549,7 +549,7 @@ The default period ahead of the end time of a shard group that its successor gro
 
 ### `[monitor]`
 
-By default, InfluxDB writes system monitoring data to the `_internal` database. If that database does not exist, InfluxDB creates it automatically. The `DEFAULT` retention policy on the `internal` database is seven days. To change the default seven-day retention policy, you must [create](https://docs.influxdata.com/influxdb/v1.8/query_language/manage-database/#retention-policy-management) it.
+By default, InfluxDB writes system monitoring data to the `_internal` database. If that database does not exist, InfluxDB creates it automatically. The `DEFAULT` retention policy on the `internal` database is seven days. To change the default seven-day retention policy, you must [create](https://docs.influxdata.com/enterprise_influxdb/v1/query_language/manage-database/#retention-policy-management) it.
 
 For InfluxDB Enterprise production systems, InfluxData recommends including a dedicated InfluxDB (OSS) monitoring instance for monitoring InfluxDB Enterprise cluster nodes.
 
@@ -588,7 +588,7 @@ The time interval to poll other data nodes' stats when aggregating cluster stats
 
 Controls how the HTTP endpoints are configured. These are the primary mechanism for getting data into and out of InfluxDB.
 
-For InfluxDB OSS, see the [OSS documentation](https://docs.influxdata.com/influxdb/v1.8/administration/config/#http-endpoint-settings-http).
+For InfluxDB OSS, see the [OSS documentation](https://docs.influxdata.com/influxdb/v1/administration/config/#http-endpoint-settings-http).
 
 #### `enabled = true`
 
@@ -824,7 +824,7 @@ The number of in-flight writes buffered in the write channel.
 
 ### `[[graphite]]`
 
-This section controls one or many listeners for Graphite data. For more information, see [Graphite protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/graphite/).
+This section controls one or many listeners for Graphite data. For more information, see [Graphite protocol support in InfluxDB](https://docs.influxdata.com/enterprise_influxdb/v1/supported_protocols/graphite/).
 
 #### `enabled = false`
 
@@ -883,7 +883,7 @@ There can be only one default template.
 
 ## CollectD 设置
 
-The `[[collectd]]` settings control the listener for `collectd` data. For more information, see [CollectD protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/collectd/).
+The `[[collectd]]` settings control the listener for `collectd` data. For more information, see [CollectD protocol support in InfluxDB](https://docs.influxdata.com/enterprise_influxdb/v1/supported_protocols/collectd/).
 
 ### `[[collectd]]`
 
@@ -923,7 +923,7 @@ UDP Read buffer size, 0 means OS default. UDP listener will fail if set above OS
 
 ## OpenTSDB 设置
 
-Controls the listener for OpenTSDB data. For more information, see [OpenTSDB protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/opentsdb/).
+Controls the listener for OpenTSDB data. For more information, see [OpenTSDB protocol support in InfluxDB](https://docs.influxdata.com/enterprise_influxdb/v1/supported_protocols/opentsdb/).
 
 ### `[[opentsdb]]`
 
@@ -959,7 +959,7 @@ Flush at least this often even if we haven’t hit buffer limit.
 
 ## UDP 设置
 
-The `[[udp]]` settings control the listeners for InfluxDB line protocol data using UDP. For more information, see [UDP protocol support in InfluxDB](https://docs.influxdata.com/influxdb/v1.8/supported_protocols/udp/).
+The `[[udp]]` settings control the listeners for InfluxDB line protocol data using UDP. For more information, see [UDP protocol support in InfluxDB](https://docs.influxdata.com/enterprise_influxdb/v1/supported_protocols/udp/).
 
 ### `[[udp]]`
 

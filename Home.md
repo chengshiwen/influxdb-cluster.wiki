@@ -88,7 +88,7 @@ Data 节点通过绑定到端口 `8088` 的 TCP 协议相互通信。Data 节点
 
 请参考:
 
-- [InfluxDB 设计见解和权衡 / InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
+- [InfluxDB 设计理念和权衡 / InfluxDB design insights and tradeoffs](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/insights_tradeoffs/).
 - [InfluxDB 文件系统布局 / InfluxDB file system layout](https://docs.influxdata.com/enterprise_influxdb/v1/concepts/file-system-layout/).
 
 ## Docker 快速开始

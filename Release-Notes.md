@@ -127,7 +127,7 @@ InfluxDB OSS v1.8.11 版本
 
 ### Features
 
-- flux: 支持集群上的 [flux query language](https://docs.influxdata.com/influxdb/v1.8/flux/)
+- flux: 支持集群上的 [flux query language](https://docs.influxdata.com/enterprise_influxdb/v1/flux/)
 - influxd-ctl: 优化 `influxd-ctl show-shards` 中的 `shard not found` 提示
 - monitor: 优化统计信息中的 `nodeID` 值为 tcp 地址
 
@@ -137,7 +137,7 @@ InfluxDB OSS v1.8.11 版本
 - influxql: 修复集群上的 `explain` 和 `explain analyze` 语句
 - influxql: 修复集群上的 `show measurement cardinality` 和 `show series cardinality` 语句
 
-**注**: 所有 influxql ([influx query language](https://docs.influxdata.com/influxdb/v1.8/query_language/)) 语句在集群上都已经支持
+**注**: 所有 influxql ([influx query language](https://docs.influxdata.com/enterprise_influxdb/v1/query_language/)) 语句在集群上都已经支持
 
 ## v1.8.10-c1.1.1 [2022-10-16]
 
