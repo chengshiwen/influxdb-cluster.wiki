@@ -511,7 +511,7 @@ Meta 节点:
 
 ### 管理集群
 
-> **注意：有限支持**，`influxd-ctl` 已经支持 13 个命令，剩余 6 个命令 `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `entropy`, `ldap` 尚不支持
+> **注意：有限支持**，`influxd-ctl` 已经支持 13 个命令，剩余 7 个命令 `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `node-labels`, `entropy`, `ldap` 尚不支持
 
 请参考: [管理集群](https://github.com/chengshiwen/influxdb-cluster/wiki/Manage-Clusters)
 
@@ -591,6 +591,7 @@ Meta 节点:
 
 ### v1.8.11-c1.2.1
 
+- 节点标签: `influxd-ctl node-labels` 支持
 - 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
 - Copy shard: `influxd-ctl copy-shard-status` 和 `influxd-ctl kill-copy-shard` 支持
 - Hinted handoff: `retry-concurrency` 和 `batch-size` 支持，提升 hinted handoff 重写性能

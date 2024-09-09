@@ -511,7 +511,7 @@ Please refer to: [Configure TCP and UDP ports used in InfluxDB Cluster](https://
 
 ### Manage clusters
 
-> **Note: Limited support**, `influxd-ctl` already supports 13 commands, the remaining 6 commands `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `entropy`, `ldap` are not yet supported
+> **Note: Limited support**, `influxd-ctl` already supports 13 commands, the remaining 7 commands `backup`, `restore`, `copy-shard-status`, `kill-copy-shard`, `node-labels`, `entropy`, `ldap` are not yet supported
 
 Please refer to: [Manage InfluxDB Cluster](https://docs.influxdata.com/enterprise_influxdb/v1/administration/manage/clusters/)
 
@@ -591,6 +591,7 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 
 ### v1.8.11-c1.2.1
 
+- Node labels: `influxd-ctl node-labels` support
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
 - Copy shard: `influxd-ctl copy-shard-status` and `influxd-ctl kill-copy-shard` support
 - Hinted handoff: `retry-concurrency` and `batch-size` support to improve hinted handoff rewrite performance
