@@ -599,6 +599,7 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 ### v1.8.11-c1.3.0
 
 - Anti-Entropy: Anti-Entropy service and `influxd-ctl entropy` support
+- LDAP: `influxd-ctl ldap` support
 - User and permission
 
 ### v1.11.6-c1.4.0

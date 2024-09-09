@@ -599,6 +599,7 @@ Meta 节点:
 ### v1.8.11-c1.3.0
 
 - Anti-Entropy: Anti-Entropy 服务和 `influxd-ctl entropy` 支持
+- LDAP: `influxd-ctl ldap` 支持
 - 用户和权限
 
 ### v1.11.6-c1.4.0
