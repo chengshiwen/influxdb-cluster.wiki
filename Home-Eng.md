@@ -589,11 +589,16 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 
 ## Development Plans
 
-### v1.8.11-c1.3.0
+### v1.8.11-c1.2.1
 
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
-- Anti-entropy: Anti-entropy service and `influxd-ctl entropy` support
-- Role and permission
+- Copy shard: `influxd-ctl copy-shard-status` and `influxd-ctl kill-copy-shard` support
+- Hinted handoff: `retry-concurrency` and `batch-size` support to improve hinted handoff rewrite performance
+
+### v1.8.11-c1.3.0
+
+- Anti-Entropy: Anti-Entropy service and `influxd-ctl entropy` support
+- User and permission
 
 ### v1.11.6-c1.4.0
 

@@ -564,6 +564,7 @@ Meta 节点:
 ### 工具
 
 请参考: [工具 / InfluxDB Cluster tools](https://docs.influxdata.com/enterprise_influxdb/v1/tools/) ([influx](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx-cli/), [influxd](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd/), [influxd-ctl](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influxd-ctl/), [influx_inspect](https://docs.influxdata.com/enterprise_influxdb/v1/tools/influx_inspect/))
+
 ### 诊断
 
 请参考: [诊断 / Use InfluxQL for diagnostics](https://docs.influxdata.com/enterprise_influxdb/v1/administration/monitor/diagnostics/)
@@ -588,11 +589,16 @@ Meta 节点:
 
 ## 开发计划
 
-### v1.8.11-c1.3.0
+### v1.8.11-c1.2.1
 
 - 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
-- Anti-entropy: Anti-entropy 服务和 `influxd-ctl entropy` 支持
-- 角色和权限
+- Copy shard: `influxd-ctl copy-shard-status` 和 `influxd-ctl kill-copy-shard` 支持
+- Hinted handoff: `retry-concurrency` 和 `batch-size` 支持，提升 hinted handoff 重写性能
+
+### v1.8.11-c1.3.0
+
+- Anti-Entropy: Anti-Entropy 服务和 `influxd-ctl entropy` 支持
+- 用户和权限
 
 ### v1.11.6-c1.4.0
 
