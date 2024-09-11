@@ -591,13 +591,13 @@ Meta 节点:
 
 ### v1.8.11-c1.2.1
 
-- 节点标签: `influxd-ctl node-labels` 支持
 - 备份和还原: `influxd-ctl backup` 和 `influxd-ctl restore` 支持
 - Copy shard: `influxd-ctl copy-shard-status` 和 `influxd-ctl kill-copy-shard` 支持
 - Hinted handoff: `retry-concurrency` 和 `batch-size` 支持，提升 hinted handoff 重写性能
 
 ### v1.8.11-c1.3.0
 
+- 节点标签: `influxd-ctl node-labels` 支持
 - Anti-Entropy: Anti-Entropy 服务和 `influxd-ctl entropy` 支持
 - LDAP: `influxd-ctl ldap` 支持
 - 用户和权限

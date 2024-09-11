@@ -591,13 +591,13 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 
 ### v1.8.11-c1.2.1
 
-- Node labels: `influxd-ctl node-labels` support
 - Backup and restore: `influxd-ctl backup` and `influxd-ctl restore` support
 - Copy shard: `influxd-ctl copy-shard-status` and `influxd-ctl kill-copy-shard` support
 - Hinted handoff: `retry-concurrency` and `batch-size` support to improve hinted handoff rewrite performance
 
 ### v1.8.11-c1.3.0
 
+- Node labels: `influxd-ctl node-labels` support
 - Anti-Entropy: Anti-Entropy service and `influxd-ctl entropy` support
 - LDAP: `influxd-ctl ldap` support
 - User and permission
