@@ -396,9 +396,13 @@ Added data node y at influxdb-data-0x:8088
 > **注**: InfluxDB Cluster 的配置项几乎和 InfluxDB Enterprise 完全一样,
 > 唯一的差别是，InfluxDB Cluster 使用 `[coordinator]` 配置项, 而 InfluxDB Enterprise 使用 `[cluster]`
 
+### 重点配置项
+
+请参考 [配置重点设置项](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Key-Settings)
+
 ### 尚未支持的配置项
 
-相比于 InfluxDB Enterprise，下列配置项目前尚未支持，未来将逐渐得到支持
+相比于 InfluxDB Enterprise，目前下列配置项尚未支持，未来将逐渐得到支持
 
 Data 节点:
 ```

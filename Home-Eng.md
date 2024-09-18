@@ -396,6 +396,10 @@ Please refer to
 > **Note**: The configuration of InfluxDB Cluster is almost the same as that of InfluxDB Enterprise,
 > The only difference is that InfluxDB Cluster uses `[coordinator]` setting, while InfluxDB Enterprise uses `[cluster]`
 
+### Key Settings
+
+Please refer to [Configure Key Settings](https://github.com/chengshiwen/influxdb-cluster/wiki/Configure-Key-Settings)
+
 ### Unsupported Settings
 
 Compared with InfluxDB Enterprise, the following configuration settings are not currently supported, and will be gradually supported in the future
