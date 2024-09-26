@@ -464,10 +464,17 @@ Meta 节点:
 
 - [Chronograf](https://docs.influxdata.com/chronograf/): Chronograf 是 InfluxData 的开源 Web 应用程序
 - [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): 早期 InfluxDB 的 [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), 它从 InfluxDB v1.3 开始被移除
+- [Time Series Admin](https://github.com/timeseriesadmin/timeseriesadmin): InfluxDB 数据库的管理面板和查询界面（Electron 应用程序 / Docker 容器）
+- [influxdb-ui](https://github.com/danesparza/influxdb-ui): 一个 InfluxDB 的简单 UI
 
 ### GUI
 
 - [InfluxDB Studio](https://github.com/CymaticLabs/InfluxDBStudio): InfluxDB Studio 是 InfluxDB 时序数据库的桌面 UI 管理工具
+- [Time Series Admin](https://github.com/timeseriesadmin/timeseriesadmin): InfluxDB 数据库的管理面板和查询界面（Electron 应用程序 / Docker 容器）
+- [InfluxDB WorkBench](https://github.com/JorgeMaker/InfluxDBWorkBench): InfluxDB WorkBench 是一个 InfluxDB GUI 工具，可在 Windows、Mac OS X 和 Unix/Linux 上运行
+- [InfluxDB-GUI](https://github.com/peterchenhdu/influxdb-gui): 免费开源的 InfluxDB GUI，为用户提供直观、易用的数据库管理和操作体验
+- [InfluxGUI](https://github.com/Atihinen/influxgui): 用于调试和验证 Influx 查询的独立 InfluxDB GUI
+- [Influxdb GUI](https://github.com/rosemaryzj/influxdb_gui): 基于 Tauri 开发的 Influxdb GUI 工具
 
 ## 基本指南
 

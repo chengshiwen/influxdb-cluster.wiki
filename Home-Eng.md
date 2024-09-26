@@ -464,10 +464,17 @@ Please refer to: [/api/v2/write HTTP endpoint](https://docs.influxdata.com/enter
 
 - [Chronograf](https://docs.influxdata.com/chronograf/): Chronograf is InfluxData’s open source web application
 - [InfluxDB Admin](https://github.com/influxtsdb/influxdb-admin): The earlier InfluxDB's [Web Admin Interface](https://archive.docs.influxdata.com/influxdb/v1.2/tools/web_admin/), which was removed from InfluxDB v1.3
+- [Time Series Admin](https://github.com/timeseriesadmin/timeseriesadmin): Administration panel and querying interface for InfluxDB databases (Electron app / Docker container)
+- [influxdb-ui](https://github.com/danesparza/influxdb-ui): A simple UI for InfluxDB
 
 ### GUI
 
 - [InfluxDB Studio](https://github.com/CymaticLabs/InfluxDBStudio): InfluxDB Studio is a desktop UI management tool for the InfluxDB time series database
+- [Time Series Admin](https://github.com/timeseriesadmin/timeseriesadmin): Administration panel and querying interface for InfluxDB databases (Electron app / Docker container)
+- [InfluxDB WorkBench](https://github.com/JorgeMaker/InfluxDBWorkBench): InfluxDB WorkBench is a GUI tool for the InfluxDB database written in Java that runs on Windows , Mac OS X and Unix/Linux
+- [InfluxDB-GUI](https://github.com/peterchenhdu/influxdb-gui): The free InfluxDB GUI provides users with an intuitive and easy-to-use database management and operation experience
+- [InfluxGUI](https://github.com/Atihinen/influxgui): Standalone GUI for InfluxDB for debugging and verify Influx Query
+- [InfluxDB GUI](https://github.com/rosemaryzj/influxdb_gui): InfluxDB GUI tool developed based on Tauri
 
 ## Basic Guides
 
