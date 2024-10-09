@@ -613,9 +613,9 @@ Meta 节点:
 - LDAP: `influxd-ctl ldap` 支持
 - 用户和权限
 
-### v1.11.6-c1.4.0
+### v1.11.7-c1.4.0
 
-- 升级上游到 [v1.11.6](https://github.com/influxdata/influxdb/tree/v1.11.6)，同步 [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/)
+- 升级上游到 [v1.11.7](https://github.com/influxdata/influxdb/tree/v1.11.7)，同步 [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/)
 
 ## 相关项目
 
