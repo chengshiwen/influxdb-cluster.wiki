@@ -47,7 +47,7 @@ InfluxDB Cluster 易于维护，可以与上游 [InfluxDB 1.x](https://github.co
 - 内置 [HTTP API](https://docs.influxdata.com/enterprise_influxdb/v1/guides/write_data/)，无需编写任何服务器端代码即可启动和运行。
 - 数据可以被标记 tag，允许非常灵活的查询。
 - 类似 SQL 的查询语言。
-- 集群支持开箱即用，因此处理数据可以水平扩展以。**集群目前处于生产就绪状态**。
+- 集群支持开箱即用，因此处理数据可以水平扩展。**集群目前处于生产就绪状态**。
 - 易于安装和管理，数据写入查询速度快。
 - 旨在实时应答查询。这意味着每个数据点在到来时都会被计算索引，并且在 < 100 毫秒内返回的查询中立即可用。
 
@@ -613,9 +613,9 @@ Meta 节点:
 - LDAP: `influxd-ctl ldap` 支持
 - 用户和权限
 
-### v1.11.7-c1.4.0
+### v1.11.8-c1.4.0
 
-- 升级上游到 [v1.11.7](https://github.com/influxdata/influxdb/tree/v1.11.7)，同步 [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/)
+- 升级上游到 [v1.11.8](https://github.com/influxdata/influxdb/tree/v1.11.8)，同步 [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/)
 
 ## 相关项目
 
