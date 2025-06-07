@@ -640,6 +640,6 @@ Meta 节点:
 - [GitHub Issues](https://github.com/chengshiwen/influxdb-cluster/issues)
 - [Slack](https://influxdbcluster.slack.com): 加入 [Slack](https://influxdbcluster.slack.com) 并在 `#general` 频道中交流
 - [钉钉群](https://www.dingtalk.com): `41579095`
-- [微信群](https://weixin.qq.com): 直接扫码进入微信群，或者添加助手（微信号 `shiwen-asst`）、助手将添加您到微信群
+- [微信群](https://weixin.qq.com): 直接扫码进入微信群，或者添加助手（微信号 `qixiaozaizaizai`）、助手将添加您到微信群
 
 <img src="https://github.com/chengshiwen/influxdb-cluster/wiki/image/wechat-group.jpg" alt="wechat-group" width="350">
