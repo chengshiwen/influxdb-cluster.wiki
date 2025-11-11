@@ -613,9 +613,9 @@ Please refer to: [InfluxDB Cluster Releases](https://github.com/chengshiwen/infl
 - LDAP: `influxd-ctl ldap` support
 - User and permission
 
-### v1.11.8-c1.4.0
+### v1.12.2-c1.4.0
 
-- Upgrade upstream to [v1.11.8](https://github.com/influxdata/influxdb/tree/v1.11.8), synchronized with [InfluxDB Enterprise 1.11](https://docs.influxdata.com/enterprise_influxdb/v1/about-the-project/release-notes/)
+- Upgrade upstream to [v1.12.2](https://github.com/influxdata/influxdb/tree/v1.12.2), synchronized with [InfluxDB Enterprise 1.12](https://docs.influxdata.com/enterprise_influxdb/v1/about-the-project/release-notes/)
 
 ## Related Projects
 
